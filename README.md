@@ -45,7 +45,6 @@ Die Trainingschronik einrichten: [chronik/README.md](chronik/README.md).
 | `docs/` | Anleitungen: Schnellstart, Installation, Tools, Fehlerhilfe, Entwicklung |
 | `scripts/` | Entwickler-Skripte: `.mcpb` bauen, Versions-Check, Release |
 | `tests/` | `smoke_tools.py`: Rauchtest gegen dein echtes Garmin-Konto; `test_*.py`: Offline-Tests (`python -m pytest tests`) |
-| `.claude/commands/` | Slash-Befehl `/activities` für Claude Code (bei Bedarf nach `~/.claude/commands/` kopieren) |
 | `CLAUDE.md`, `.claude/` | Anweisungen für Claude Code beim Weiterentwickeln: Regeln, Skills, Reviewer, Secret-Guard |
 | `CHANGELOG.md` | was sich in welcher Version geändert hat |
 | `.github/workflows/` | prüft jeden Push auf `develop` und den Release-PR (Version, Tests, Testpaket) und baut nach dem Merge nach `main` automatisch das Release |

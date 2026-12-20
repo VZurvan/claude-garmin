@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Projektkontext für Claude Code. Kurz halten: Details stehen in `.claude/rules/`, Entwickler-Befehle (`/check`, `/tool`, `/release`, `/doku`) in `.claude/skills/`. `.claude/commands/` enthält nur `/activities` für Claude-Code-Nutzer.
+Projektkontext für Claude Code. Kurz halten: Details stehen in `.claude/rules/`, Entwickler-Befehle (`/check`, `/tool`, `/release`, `/doku`) in `.claude/skills/`.
 
 ## Projekt
 Ein lokaler MCP-Server (`garmin_mcp.py`), der Garmin-Connect-Daten (Erholung, Fitness, Belastung, Aktivitäten, Pläne) in Claude Desktop bringt, dazu die Trainingschronik (`chronik/index.html`) als Web-App. Zielgruppe sind Sportlerinnen und Sportler ohne Programmierkenntnisse, auf Windows und macOS.
