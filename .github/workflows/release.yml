@@ -1,12 +1,17 @@
 # Builds garmin.mcpb and publishes it as a GitHub release.
 #
-# Trigger: push a version tag that matches manifest.json, e.g.
-#   git tag v1.1.0
-#   git push origin v1.1.0
+# Triggers:
+# - Merge into main: if the version in manifest.json has no tag yet, the
+#   release is built and the tag v<version> is created automatically.
+#   (Every feat/fix pull request raises the version, see pr-check.yml.)
+#   If the tag already exists (docs/ci/chore merges), nothing happens.
+# - Pushing a version tag by hand, e.g. git tag v1.2.1 && git push origin v1.2.1
+# - Actions tab -> Release -> Run workflow, to (re)build an existing tag
 name: Release
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
   workflow_dispatch:
     inputs:
@@ -17,31 +22,59 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ github.event.inputs.tag || github.sha }}
+          fetch-depth: 0
 
-      - name: Check tag matches manifest.json and pyproject.toml
+      - name: Decide what to release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
         run: |
-          manifest=$(jq -r .version manifest.json)
+          version=$(jq -r .version manifest.json)
           pyproject=$(grep -m1 '^version' pyproject.toml | cut -d'"' -f2)
-          echo "tag=$TAG manifest=$manifest pyproject=$pyproject"
-          if [ "v$manifest" != "$TAG" ] || [ "$manifest" != "$pyproject" ]; then
-            echo "::error::Tag $TAG must equal v<version> in manifest.json ($manifest) and pyproject.toml ($pyproject)"
+          if [ "$version" != "$pyproject" ]; then
+            echo "::error::manifest.json ($version) and pyproject.toml ($pyproject) differ"
             exit 1
           fi
+          if [ -n "$INPUT_TAG" ]; then
+            tag="$INPUT_TAG"
+          elif [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            tag="v$version"
+            # Merge into main: only release a version that has no tag yet.
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null || gh release view "$tag" >/dev/null 2>&1; then
+              echo "Version $version is already released as $tag - nothing to do."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          if [ "v$version" != "$tag" ]; then
+            echo "::error::Tag $tag must equal v<version> in manifest.json ($version)"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v7
+        if: steps.plan.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       - name: Smoke test (server starts, tools and prompts load)
+        if: steps.plan.outputs.skip != 'true'
         run: |
           pip install -r requirements.txt
           python - <<'EOF'
@@ -55,21 +88,42 @@ jobs:
           EOF
 
       - uses: actions/setup-node@v7
+        if: steps.plan.outputs.skip != 'true'
         with:
           node-version: "22"
 
       - name: Build garmin.mcpb
+        if: steps.plan.outputs.skip != 'true'
         run: |
           mkdir -p dist
           npx -y @anthropic-ai/mcpb validate manifest.json
           npx -y @anthropic-ai/mcpb pack . dist/garmin.mcpb
 
+      - name: Release notes from CHANGELOG.md
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > dist/notes.md
+          if [ ! -s dist/notes.md ]; then
+            echo "See CHANGELOG.md for details." > dist/notes.md
+          fi
+          cat dist/notes.md
+
       - name: Publish release
+        if: steps.plan.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/garmin.mcpb --clobber
           else
-            gh release create "$TAG" dist/garmin.mcpb --title "$TAG" --generate-notes
+            # Creates the tag on this commit if it does not exist yet.
+            gh release create "$TAG" dist/garmin.mcpb --title "$TAG" \
+              --notes-file dist/notes.md --target "$GITHUB_SHA"
           fi

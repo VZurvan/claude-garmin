@@ -79,5 +79,29 @@ class FileParsingTests(unittest.TestCase):
         self.assertEqual(cv.pyproject_version('[project]\nname = "x"\nversion = "1.2.0"\n'), "1.2.0")
 
 
+class CommitLevelTests(unittest.TestCase):
+    def test_highest_level_wins(self):
+        level, problems = cv.highest_level(["docs: typo", "fix: bug", "feat(server): add tool\n\nwhy", "chore: x"])
+        self.assertEqual((level, problems), ("minor", []))
+
+    def test_breaking_change_in_body(self):
+        level, _ = cv.highest_level(["fix: x\n\nBREAKING CHANGE: parameter removed"])
+        self.assertEqual(level, "major")
+
+    def test_merge_commits_are_skipped(self):
+        level, problems = cv.highest_level(["Merge pull request #8 from a/b\n\nfeat: x", "Merge branch 'main' into develop", "docs: y"])
+        self.assertEqual((level, problems), (None, []))
+
+    def test_bad_commit_is_reported(self):
+        _, problems = cv.highest_level(["Add stuff", "fix: ok"])
+        self.assertEqual(len(problems), 1)
+
+    def test_release_pr_uses_commits(self):
+        commits = ["feat: add tool", "fix: bug", "chore(release): v1.3.0"]
+        self.assertEqual(cv.check("chore(release): v1.3.0", "", "1.2.0", "1.3.0", "1.3.0", CHANGELOG, commits), [])
+        self.assertTrue(cv.check("chore(release): v1.2.1", "", "1.2.0", "1.2.1", "1.2.1", CHANGELOG, commits))
+        self.assertTrue(cv.check("chore(release): v1.3.0", "", "1.2.0", "1.3.0", "1.3.0", CHANGELOG, commits + ["oops"]))
+
+
 if __name__ == "__main__":
     unittest.main()

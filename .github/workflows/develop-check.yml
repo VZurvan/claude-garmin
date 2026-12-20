@@ -1,0 +1,35 @@
+# Checks every push to develop (features and fixes are committed there directly):
+# - every commit since the last release (main) is a Conventional Commit
+# - syntax check and offline unit tests (no Garmin account needed)
+name: Develop check
+
+on:
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Commit messages since the last release
+        run: python scripts/check_version.py --base origin/main --lint
+
+      - name: Install
+        run: pip install -r requirements.txt pytest
+
+      - name: Syntax check
+        run: python -m py_compile garmin_mcp.py garmin_personal_api.py
+
+      - name: Unit tests (offline)
+        run: python -m pytest tests

@@ -1,7 +1,9 @@
-# Checks every pull request into main before it can be merged:
-# - PR title is a Conventional Commit (it becomes the commit message on squash merge)
-# - feat/fix/refactor/perf raise the version (SemVer) in manifest.json and
-#   pyproject.toml, and CHANGELOG.md has a section for the new version
+# Checks the release pull request develop -> main before it can be merged
+# (branch flow: main <- merge develop <- new features):
+# - pull requests into main only come from develop
+# - PR title and all commits since main are Conventional Commits
+# - the version in manifest.json and pyproject.toml is raised to the highest
+#   level of those commits (SemVer) and CHANGELOG.md has a section for it
 # - syntax check and offline unit tests (no Garmin account needed)
 # - builds garmin.mcpb as a test package (download under Artifacts)
 name: PR check
@@ -15,6 +17,21 @@ permissions:
   contents: read
 
 jobs:
+  # main only takes the release pull request from develop
+  flow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch flow
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [ "$BASE" = "main" ] && [ "$HEAD" != "develop" ]; then
+            echo "::error::Pull requests into main only come from develop. Commit to develop and open the pull request develop -> main."
+            exit 1
+          fi
+          echo "Branch flow ok: $HEAD -> $BASE"
+
   version:
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +48,7 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_BODY: ${{ github.event.pull_request.body }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: python scripts/check_version.py --base "$BASE_SHA" --title "$PR_TITLE" --body "$PR_BODY"
+        run: python scripts/check_version.py --base "$BASE_SHA" --title "$PR_TITLE" --body "$PR_BODY" --commits
 
   tests:
     runs-on: ubuntu-latest

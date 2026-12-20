@@ -22,7 +22,7 @@ Format: `<type>(<scope>): <subject>`
 - Ein Commit = eine logische Änderung; Refactoring und Feature nie im selben Commit.
 
 ## Versionen (SemVer)
-Die neue Version ergibt sich aus der Art der Änderung (bei mehreren der höchste Rang):
+Die neue Version ergibt sich aus den Commits seit dem letzten Release, der höchste Rang gewinnt:
 
 | Commit | Erhöhung |
 |---|---|
@@ -33,17 +33,23 @@ Die neue Version ergibt sich aus der Art der Änderung (bei mehreren der höchst
 
 Version steht in `manifest.json` und `pyproject.toml`, beide immer gleich.
 
-### Jeder PR hebt die Version selbst an
-- Der **PR-Titel** ist ein Conventional Commit (er wird beim Squash-Merge zur Commit-Nachricht).
-- Ein PR mit `feat`, `fix`, `refactor`, `perf` oder `!` setzt die nächste Version nach der Tabelle oben in `manifest.json` und `pyproject.toml` und trägt seine Änderungen im CHANGELOG unter `## [X.Y.Z] – JJJJ-MM-TT` ein.
-- `docs`, `test`, `build`, `ci`, `chore` lassen die Version stehen; ihre Einträge kommen unter „Unveröffentlicht“.
-- Die GitHub Action `pr-check.yml` (`scripts/check_version.py`) prüft das bei jedem PR. Lokal: `python scripts/check_version.py --base origin/main --title "<PR-Titel>"`.
-- Nach dem Merge den Tag `vX.Y.Z` auf `main` setzen (siehe `/release`); der Tag baut das Release.
+### Auf `develop`
+- Features und Fixes werden direkt auf `develop` committet (kein PR), jeder Commit ist ein Conventional Commit.
+- Änderungen, die Nutzer betreffen, kommen im CHANGELOG unter „Unveröffentlicht“.
+- `develop-check.yml` prüft jeden Push: Commit-Format seit dem letzten Release und Tests. Lokal: `python scripts/check_version.py --base origin/main --lint`.
+
+### Release (`develop` → `main`)
+1. Auf `develop` einen Commit `chore(release): vX.Y.Z`: Version nach dem höchsten Rang aller Commits seit `main` (Tabelle oben) in `manifest.json` und `pyproject.toml`, „Unveröffentlicht“ im CHANGELOG in `## [X.Y.Z] – JJJJ-MM-TT` umbenennen, darüber einen leeren Block „Unveröffentlicht“.
+2. Pull Request `develop` → `main` mit Titel `chore(release): vX.Y.Z`. `pr-check.yml` prüft: nur von `develop`, Version passt zum höchsten Rang aller Commits, CHANGELOG-Abschnitt da, Tests, Testpaket. Lokal: `python scripts/check_version.py --base origin/main --title "chore(release): vX.Y.Z" --commits`.
+3. Zusammenführen mit **Create a merge commit** (kein Squash, sonst laufen `develop` und `main` auseinander).
+4. Danach setzt `release.yml` den Tag `vX.Y.Z` selbst, baut `garmin.mcpb` und veröffentlicht das Release mit den Notizen aus dem CHANGELOG. Hat die Version schon einen Tag, passiert nichts.
 
 ### Freigabe
 Vor jedem Commit, Push, PR, Tag, Release und Merge die Person fragen und auf ihr OK warten, mit mindestens drei Vorschlägen für die Commit-Nachricht. Claude mergt nie selbst.
 
 ## Branches
-- `main` ist immer installierbar. Arbeit auf `feat/…`, `fix/…` oder `docs/…`, Zusammenführen per Pull Request.
-- Nie `git push --force` auf `main`.
-- Pull Requests per **Squash-Merge** zusammenführen, damit der PR-Titel die Commit-Nachricht wird.
+`main` ← Merge `develop` ← neue Features
+
+- `main` ist immer installierbar und enthält nur veröffentlichte Versionen. Einziger Weg nach `main` ist der Release-PR von `develop` (prüft `pr-check.yml`).
+- Neue Features und Fixes direkt auf `develop` committen.
+- Nie `git push --force` auf `main` oder `develop`.
