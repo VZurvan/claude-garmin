@@ -16,9 +16,9 @@ Ein lokaler MCP-Server (`garmin_mcp.py`), der Garmin-Connect-Daten (Erholung, Fi
 |---|---|
 | Abhängigkeiten | `pip install -r requirements.txt` |
 | Syntax-Check | `python -m py_compile garmin_mcp.py` |
-| Unit-Tests (ohne Netz) | `python -m unittest discover -s tests -p "test_*guard*.py"` · `python -m pytest tests/test_personal_api.py` |
+| Unit-Tests (ohne Netz) | `python -m pytest tests` |
 | Versions-Check eines PRs | `python scripts/check_version.py --base origin/main --title "<PR-Titel>"` |
-| Rauchtest gegen echtes Garmin-Konto | `python tests/test_tools.py [name]` (braucht Login, nur lokal, nie in CI erzwingen) |
+| Rauchtest gegen echtes Garmin-Konto | `python tests/smoke_tools.py [name]` (braucht Login, nur lokal, nie in CI erzwingen) |
 | `.mcpb` bauen (Windows) | `.\scripts\build_mcpb.ps1` |
 | Release vorbereiten | `.\scripts\release.ps1 -Version X.Y.Z [-Push]` → besser `/release` |
 

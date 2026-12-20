@@ -24,5 +24,5 @@ paths:
 - Fehlermeldungen an Nutzer sind freundlich und sagen, was zu tun ist (Vorbild: `_friendly_login_error`). Keine Stacktraces, keine Tokens in Ausgaben oder Logs.
 
 ## Nach jeder Änderung
-- `python -m py_compile garmin_mcp.py garmin_personal_api.py` und `python -m pytest tests/test_personal_api.py` müssen durchlaufen.
-- Neues oder geändertes Tool → `docs/TOOLS.md` und, falls sinnvoll, `tests/test_tools.py` ergänzen.
+- `python -m py_compile garmin_mcp.py garmin_personal_api.py` und `python -m pytest tests` müssen durchlaufen.
+- Neues oder geändertes Tool → `docs/TOOLS.md` und, falls sinnvoll, `tests/smoke_tools.py` ergänzen.

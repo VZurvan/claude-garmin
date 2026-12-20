@@ -1,6 +1,6 @@
 """Unit tests for .claude/hooks/secret_guard.py (no network, no Garmin login).
 
-Run: python -m unittest discover -s tests -p "test_*guard*.py"
+Run: python -m pytest tests
 """
 import json
 import subprocess

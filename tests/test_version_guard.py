@@ -1,6 +1,6 @@
 """Offline unit tests for scripts/check_version.py (SemVer check for pull requests).
 
-Run with:  python -m unittest discover -s tests -p "test_*guard*.py"
+Run with:  python -m pytest tests
 """
 from __future__ import annotations
 

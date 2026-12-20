@@ -191,7 +191,7 @@ You'll be asked for your Garmin password (input is hidden). If you have **MFA en
 Before wiring up Claude Desktop, run a direct test that calls the main tools and prints the JSON they return:
 
 ```powershell
-python tests\test_tools.py
+python tests\smoke_tools.py
 ```
 
 If you see reasonable numbers (training readiness, HRV, recent activities, etc.) you're good. If you see lots of `null` values for HRV / training readiness / body battery, that's normal for older devices that don't support those metrics.
@@ -199,9 +199,9 @@ If you see reasonable numbers (training readiness, HRV, recent activities, etc.)
 Test a single tool:
 
 ```powershell
-python tests\test_tools.py recovery
-python tests\test_tools.py fitness
-python tests\test_tools.py activities
+python tests\smoke_tools.py recovery
+python tests\smoke_tools.py fitness
+python tests\smoke_tools.py activities
 ```
 
 ### 8. Wire it to Claude Desktop
