@@ -3,8 +3,10 @@
     Prepares a new version: sets the version number, commits and tags it.
 
 .DESCRIPTION
-    Sets "version" in manifest.json and pyproject.toml, commits that change
-    and creates the git tag v<Version>. With -Push it also pushes the commit
+    Normally the version is already raised in the pull request (see
+    .claude/rules/commits.md), so this only creates the git tag v<Version>.
+    If manifest.json / pyproject.toml still carry an older version, it sets
+    both and commits that change first. With -Push it also pushes the commit
     and the tag; the tag starts the GitHub Action (.github/workflows/release.yml)
     that builds garmin.mcpb and publishes the release.
 
@@ -42,7 +44,7 @@ git add manifest.json pyproject.toml
 if (git diff --cached --quiet) {
     Write-Host "Version is already $Version - no commit needed."
 } else {
-    git commit -m "Release $tag"
+    git commit -m "chore(release): $tag"
     if ($LASTEXITCODE -ne 0) { throw "git commit failed" }
 }
 git tag -a $tag -m "Release $tag"

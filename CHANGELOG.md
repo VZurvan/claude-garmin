@@ -4,6 +4,8 @@ Alle wichtigen Änderungen an claude-garmin. Format nach [Keep a Changelog](http
 
 ## [Unveröffentlicht]
 
+## [1.2.0] – 2026-12-20
+
 ### Neu
 - Optionale Anmeldung mit Garmins persönlichem API-Schlüssel (`garmin_personal_api.py`, nur Lesen, deckt einen Teil der Tools ab), Anleitung in `docs/API-SCHLUESSEL.md`.
 - KI-Anweisungen für Claude Code nach dem Vorbild von Kilo-Starter: `CLAUDE.md`, Regeln in `.claude/rules/`, Skills `/check`, `/tool`, `/release`, `/doku`, Subagent `reviewer`, Berechtigungen in `.claude/settings.json`.
@@ -12,12 +14,13 @@ Alle wichtigen Änderungen an claude-garmin. Format nach [Keep a Changelog](http
 - Installer und Deinstaller für macOS (`install.command`, `uninstall.command`, `scripts/install.sh`), Einsteiger-Anleitung für Windows und Mac.
 - Eigene Sportarten Skitour (Skitour, Splitboard) und Wandern/Bergsteigen; `get_recent_load` zählt sie mit Höhenmetern.
 
-### Behoben
-- API-Schlüssel-Modus: Aktivitäten in 100er-Blöcken, Body-Battery-Werte, Stress ohne Messung; Haken „Use only the personal API key“ und `garmin_status(diagnose=True)`.
-
 ### Geändert
 - Repo neu geordnet: `docs/`, `scripts/`, `tests/`, kurze README.
 - `garminconnect` ≥ 0.3 vorausgesetzt, keine Abhängigkeit von `garth` mehr.
+- Neue Prüfung für Pull Requests (`.github/workflows/pr-check.yml`, `scripts/check_version.py`): Ein `feat` oder `fix` muss die Version erhöhen und im CHANGELOG stehen. Jeder PR baut außerdem ein Testpaket `garmin.mcpb` (unter *Actions → Artifacts*).
+
+### Behoben
+- API-Schlüssel-Modus: Aktivitäten in 100er-Blöcken, Body-Battery-Werte, Stress ohne Messung; Haken „Use only the personal API key“ und `garmin_status(diagnose=True)`.
 
 ## [1.1.0] – 2026-11-29
 

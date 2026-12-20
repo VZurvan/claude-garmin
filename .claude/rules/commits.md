@@ -22,7 +22,7 @@ Format: `<type>(<scope>): <subject>`
 - Ein Commit = eine logische Änderung; Refactoring und Feature nie im selben Commit.
 
 ## Versionen (SemVer)
-Die neue Version ergibt sich aus den Commits seit dem letzten Tag, der höchste Rang gewinnt:
+Die neue Version ergibt sich aus der Art der Änderung (bei mehreren der höchste Rang):
 
 | Commit | Erhöhung |
 |---|---|
@@ -31,8 +31,19 @@ Die neue Version ergibt sich aus den Commits seit dem letzten Tag, der höchste 
 | `fix`, `refactor`, `perf` | Patch (1.4.2 → 1.4.3) |
 | `docs`, `test`, `build`, `ci`, `chore` | keine |
 
-Version steht in `manifest.json` und `pyproject.toml`; `scripts/release.ps1` setzt beide und legt den Tag `vX.Y.Z` an.
+Version steht in `manifest.json` und `pyproject.toml`, beide immer gleich.
+
+### Jeder PR hebt die Version selbst an
+- Der **PR-Titel** ist ein Conventional Commit (er wird beim Squash-Merge zur Commit-Nachricht).
+- Ein PR mit `feat`, `fix`, `refactor`, `perf` oder `!` setzt die nächste Version nach der Tabelle oben in `manifest.json` und `pyproject.toml` und trägt seine Änderungen im CHANGELOG unter `## [X.Y.Z] – JJJJ-MM-TT` ein.
+- `docs`, `test`, `build`, `ci`, `chore` lassen die Version stehen; ihre Einträge kommen unter „Unveröffentlicht“.
+- Die GitHub Action `pr-check.yml` (`scripts/check_version.py`) prüft das bei jedem PR. Lokal: `python scripts/check_version.py --base origin/main --title "<PR-Titel>"`.
+- Nach dem Merge den Tag `vX.Y.Z` auf `main` setzen (siehe `/release`); der Tag baut das Release.
+
+### Freigabe
+Vor jedem Commit, Push, PR, Tag, Release und Merge die Person fragen und auf ihr OK warten, mit mindestens drei Vorschlägen für die Commit-Nachricht. Claude mergt nie selbst.
 
 ## Branches
 - `main` ist immer installierbar. Arbeit auf `feat/…`, `fix/…` oder `docs/…`, Zusammenführen per Pull Request.
 - Nie `git push --force` auf `main`.
+- Pull Requests per **Squash-Merge** zusammenführen, damit der PR-Titel die Commit-Nachricht wird.
