@@ -16,8 +16,8 @@ reads the user's own data from a separate host:
 Docs: https://developer.garmin.com/gc-developer-program/personal/personal-api/
 
 The personal host serves only a subset of Garmin Connect (activities,
-FIT downloads, sleep, HRV, body battery, stress, heart rate, weight),
-read-only. Training status, training readiness, VO2max, race predictions,
+FIT downloads, sleep, body battery, stress, heart rate, weight),
+read-only. HRV (answers 204, no data), training status, training readiness, VO2max, race predictions,
 personal records, gear, endurance/hill score, lactate threshold, workouts,
 calendar and training plans are NOT available there.
 
@@ -59,6 +59,7 @@ _ACTIVITY_PAGE = 100
 _NOT_AVAILABLE_STATUSES = {400, 403, 404, 405, 410}
 
 UNAVAILABLE_FEATURES = [
+    "HRV",
     "training readiness",
     "training status",
     "VO2max and race predictions",

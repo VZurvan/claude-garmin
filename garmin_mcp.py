@@ -134,8 +134,8 @@ _AUTH_MODES = ("auto", "login", "api_key")
 
 _API_KEY_LIMITS = (
     "Connected with the Garmin personal API key, which offers only part of "
-    "Garmin Connect: activities, sleep, HRV, body battery, stress and resting "
-    "heart rate. Not available: training readiness, training status, VO2max, "
+    "Garmin Connect: activities, sleep, body battery, stress and resting "
+    "heart rate. Not available: HRV, training readiness, training status, VO2max, "
     "race predictions, personal records, gear, endurance score, lactate "
     "threshold, goals, workouts, training calendar and training plans. "
     "For those, the user can sign in with garmin_login."

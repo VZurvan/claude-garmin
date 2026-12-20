@@ -13,7 +13,7 @@ Zusätzlich kannst du Garmins offiziellen **persönlichen API-Schlüssel** hinte
 | Mit API-Schlüssel verfügbar | Nur mit normaler Anmeldung |
 |---|---|
 | Aktivitäten und Aktivitätsliste | Trainingsbereitschaft und Trainingszustand |
-| Schlaf, HRV, Body Battery | VO2max und Wettkampfprognosen |
+| Schlaf, Body Battery | HRV, VO2max und Wettkampfprognosen |
 | Stress, Ruhepuls | persönliche Rekorde, Ausrüstung |
 | Belastung der letzten Wochen (aus den Aktivitäten) | Endurance Score, Laktatschwelle, Lauftoleranz |
 | | Ziele, Workouts, Trainingskalender, Trainingspläne |
