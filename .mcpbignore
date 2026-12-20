@@ -18,6 +18,7 @@ tests/
 requirements.txt
 uv.lock
 _scan_*
+AGENTS.md
 CLAUDE.md
 CLAUDE.local.md
 CHANGELOG.md
