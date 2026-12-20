@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Projektkontext für Claude Code. Kurz halten: Details stehen in `.claude/rules/`, Entwickler-Befehle (`/check`, `/tool`, `/release`, `/doku`) in `.claude/skills/`. `.claude/commands/` enthält nur `/activities`, das die Installer zu den Nutzern kopieren.
+Projektkontext für Claude Code. Kurz halten: Details stehen in `.claude/rules/`, Entwickler-Befehle (`/check`, `/tool`, `/release`, `/doku`) in `.claude/skills/`. `.claude/commands/` enthält nur `/activities` für Claude-Code-Nutzer.
 
 ## Projekt
 Ein lokaler MCP-Server (`garmin_mcp.py`), der Garmin-Connect-Daten (Erholung, Fitness, Belastung, Aktivitäten, Pläne) in Claude Desktop bringt, dazu die Trainingschronik (`chronik/index.html`) als Web-App. Zielgruppe sind Sportlerinnen und Sportler ohne Programmierkenntnisse, auf Windows und macOS.
@@ -8,7 +8,7 @@ Ein lokaler MCP-Server (`garmin_mcp.py`), der Garmin-Connect-Daten (Erholung, Fi
 ## Technik
 - **Server:** Python 3.11+, [`mcp`](https://github.com/modelcontextprotocol/python-sdk) (FastMCP, stdio), [`garminconnect`](https://github.com/cyberjunky/python-garminconnect) ≥ 0.3, `curl_cffi`, `python-dotenv`
 - **Anmeldung:** lokale Browserseite (Tool `garmin_login`), Tokens in `~/.garminconnect`. Optional Garmins persönlicher API-Schlüssel (`garmin_personal_api.py`, nur Lesen, Teil der Tools, siehe `docs/API-SCHLUESSEL.md`). **Kein `garth`** (eingestellt, garminconnect ≥ 0.3 braucht es nicht).
-- **Verteilung:** `.mcpb`-Paket (`manifest.json`), Doppelklick-Installer (`install.bat`, `install.command`), Skripte in `scripts/`
+- **Verteilung:** nur das `.mcpb`-Paket (`manifest.json`); manuelle Einrichtung in `docs/INSTALLATION.md`. `scripts/` enthält nur Entwickler-Skripte
 - **Branches:** `main` ← Merge `develop` ← neue Features (direkt auf `develop` committen, nur der Release-PR geht nach `main`)
 - **Release:** PR `develop` → `main`; nach dem Merge setzt `.github/workflows/release.yml` den Tag `vX.Y.Z` selbst und baut `garmin.mcpb`
 

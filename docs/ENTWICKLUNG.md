@@ -46,7 +46,5 @@ Without a terminal: on GitHub open *Releases → Draft a new release*, create th
 ## Contributing
 
 Issues and pull requests welcome. Areas of interest:
-- Linux installer (macOS has `install.command`; on Linux `scripts/install.sh` works but writes to `~/.config/Claude`, untested with a real Claude client)
-- Testing `install.command` on more macOS versions (Intel and Apple Silicon)
 - Additional tools (sleep details, hydration, women's health metrics, swim-specific dynamics)
 - Pinning more activity type keys in the swim/bike/run buckets

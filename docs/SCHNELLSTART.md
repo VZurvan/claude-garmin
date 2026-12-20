@@ -54,19 +54,16 @@ Sie funktioniert auf **Windows** und auf dem **Mac**. Du brauchst kein Terminal,
 
 ---
 
-## Alternative: Installation mit Skript
+## Alte Skript-Installation entfernen
 
-Falls die Erweiterung bei dir nicht startet, gibt es ein Skript, das alles einrichtet. Lade dazu das Projekt als ZIP ([direkter Download](https://github.com/VZurvan/claude-garmin/archive/refs/heads/main.zip)) und entpacke es, z. B. in deinen Dokumente-Ordner. Nutze nur einen der beiden Wege, sonst taucht Garmin in Claude doppelt auf.
+Hast du Garmin früher mit `install.bat` oder `install.command` eingerichtet, entferne diese Installation, sonst taucht Garmin in Claude doppelt auf. Die Skripte dafür gibt es nicht mehr. So geht es von Hand:
 
-**Windows:** Doppelklick auf `install.bat`.
-
-**Mac:**
-1. Doppelklick auf `install.command`. Es öffnet sich ein Terminal-Fenster.
-2. Meldet der Mac *„kann nicht geöffnet werden, da es von einem nicht verifizierten Entwickler stammt“*: Rechtsklick auf `install.command` → **Öffnen** → **Öffnen**. Ab macOS 15 geht das so: **Systemeinstellungen → Datenschutz & Sicherheit**, ganz unten bei `install.command` auf **Dennoch öffnen** klicken.
-3. Das Skript fragt nach deiner Garmin-E-Mail und dann nach dem Passwort. Beim Tippen des Passworts siehst du keine Zeichen, das ist normal. Gespeichert wird nur die E-Mail.
-4. Am Ende Claude Desktop mit **⌘Q** ganz beenden und neu öffnen.
-
-Entfernen geht genauso mit `uninstall.bat` (Windows) bzw. `uninstall.command` (Mac).
+1. Claude Desktop ganz beenden (Windows: auch über das Symbol unten rechts in der Taskleiste, Mac: **⌘Q**).
+2. In `claude_desktop_config.json` den Eintrag `"garmin"` unter `mcpServers` löschen. Der Rest der Datei bleibt.
+   - **Windows:** `%APPDATA%\Claude\` (Store-Version: `%LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\`)
+   - **Mac:** `~/Library/Application Support/Claude/`
+3. Den alten Projektordner löschen.
+4. Den Ordner `.garminconnect` in deinem Benutzerordner **behalten**, denn darin liegt deine Garmin-Anmeldung, die auch die Erweiterung nutzt.
 
 ---
 
@@ -79,6 +76,5 @@ Entfernen geht genauso mit `uninstall.bat` (Windows) bzw. `uninstall.command` (M
 | „Zu viele Anmeldeversuche“ | Garmin bremst zu viele Anmeldungen kurz aus. Warte 10–15 Minuten. |
 | Viele Werte fehlen (z. B. HRV, Training Readiness) | Ältere Uhren messen diese Werte nicht. Das ist kein Fehler. |
 | Die Erweiterung startet nicht | Beende Claude Desktop ganz: unter **Windows** auch über das Symbol unten rechts in der Taskleiste, auf dem **Mac** mit **⌘Q**. Öffne es neu und prüf unter *Einstellungen → Erweiterungen*, ob „Garmin Connect“ aktiv ist. |
-| Mac: `install.command` lässt sich nicht öffnen | Siehe Schritt 2 im Abschnitt *Alternative: Installation mit Skript*. |
 
 Mehr Details stehen in der [Installationsanleitung](INSTALLATION.md) und der [Fehlerhilfe](FEHLERHILFE.md) (beide Englisch).

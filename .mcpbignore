@@ -10,7 +10,6 @@ __pycache__/
 .github/
 .claude/
 dist/
-*.bat
 *.ps1
 chronik/
 docs/
@@ -19,8 +18,6 @@ tests/
 requirements.txt
 uv.lock
 _scan_*
-*.command
-*.sh
 CLAUDE.md
 CLAUDE.local.md
 CHANGELOG.md

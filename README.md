@@ -30,7 +30,7 @@ Gleich auf Windows und Mac, kostenlos, ohne Python, Terminal oder API-Schlüssel
 
 Ausführlich auf Deutsch, mit Hinweisen für Windows und Mac: [docs/SCHNELLSTART.md](docs/SCHNELLSTART.md).
 
-Alternative mit Skript: unter Windows `install.bat`, auf dem Mac `install.command` doppelklicken. Details in [docs/INSTALLATION.md](docs/INSTALLATION.md).
+Ohne Erweiterung (Claude Code, ChatGPT-Desktop oder von Hand): [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 Die Trainingschronik einrichten: [chronik/README.md](chronik/README.md).
 
@@ -41,13 +41,11 @@ Die Trainingschronik einrichten: [chronik/README.md](chronik/README.md).
 | `garmin_mcp.py` | der MCP-Server (alle Tools und Prompts) |
 | `garmin_personal_api.py` | optionale Anmeldung mit Garmins persönlichem API-Schlüssel |
 | `manifest.json`, `pyproject.toml`, `requirements.txt` | Paket-Infos und Abhängigkeiten, auch für das `.mcpb`-Paket |
-| `install.bat`, `uninstall.bat` | Doppelklick-Installer und -Deinstaller für Windows |
-| `install.command`, `uninstall.command` | Doppelklick-Installer und -Deinstaller für macOS |
 | `chronik/` | Trainingschronik-App (`index.html`) und ihre Anleitung |
 | `docs/` | Anleitungen: Schnellstart, Installation, Tools, Fehlerhilfe, Entwicklung |
-| `scripts/` | Skripte: Installation und Deinstallation (PowerShell für Windows, Bash für macOS), `.mcpb` bauen, Release |
+| `scripts/` | Entwickler-Skripte: `.mcpb` bauen, Versions-Check, Release |
 | `tests/` | `smoke_tools.py`: Rauchtest gegen dein echtes Garmin-Konto; `test_*.py`: Offline-Tests (`python -m pytest tests`) |
-| `.claude/commands/` | Slash-Befehl `/activities` für Claude Code (kopieren die Installer zu dir) |
+| `.claude/commands/` | Slash-Befehl `/activities` für Claude Code (bei Bedarf nach `~/.claude/commands/` kopieren) |
 | `CLAUDE.md`, `.claude/` | Anweisungen für Claude Code beim Weiterentwickeln: Regeln, Skills, Reviewer, Secret-Guard |
 | `CHANGELOG.md` | was sich in welcher Version geändert hat |
 | `.github/workflows/` | prüft jeden Push auf `develop` und den Release-PR (Version, Tests, Testpaket) und baut nach dem Merge nach `main` automatisch das Release |
@@ -58,7 +56,7 @@ Die Trainingschronik einrichten: [chronik/README.md](chronik/README.md).
 |---|---|
 | [docs/SCHNELLSTART.md](docs/SCHNELLSTART.md) | Einstieg in 5 Schritten für Windows und Mac (Deutsch) |
 | [docs/API-SCHLUESSEL.md](docs/API-SCHLUESSEL.md) | optional: Anmeldung mit Garmins persönlichem API-Schlüssel, was er kann und was nicht |
-| [docs/INSTALLATION.md](docs/INSTALLATION.md) | Erweiterung, Skript oder manuelle Installation, erneut anmelden (Englisch) |
+| [docs/INSTALLATION.md](docs/INSTALLATION.md) | Erweiterung oder manuelle Installation, erneut anmelden (Englisch) |
 | [docs/TOOLS.md](docs/TOOLS.md) | alle Tools und Prompts, Tipps für gute Fragen (Englisch) |
 | [docs/FEHLERHILFE.md](docs/FEHLERHILFE.md) | Probleme lösen, aktualisieren, deinstallieren (Englisch) |
 | [docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md) | Technik, Releases, Mitmachen (Englisch) |
