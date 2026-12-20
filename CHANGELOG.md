@@ -4,6 +4,9 @@ Alle wichtigen Änderungen an garmin-connect-mcp. Format nach [Keep a Changelog]
 
 ## [Unveröffentlicht]
 
+### Geändert
+- Trainingschronik aufgeteilt: `index.html` enthält nur noch die Seite, das Aussehen liegt in `css/chronik.css`, die Logik in `js/`. Eigene Ziele und den Plan trägst du jetzt in `js/config.js` ein. Ohne Bauschritt, `index.html` öffnet weiter per Doppelklick.
+
 ### Behoben
 - Trainingschronik: Der Garmin-Abgleich findet die Erweiterung „Garmin Connect“ (Server `Garmin_Connect`) und nimmt nur ersatzweise den alten Servernamen `garmin`. Garmin-Skitouren werden als Skitour erkannt, die Fehlermeldung bei fehlender Erweiterung ist klarer.
 

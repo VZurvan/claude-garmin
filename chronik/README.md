@@ -1,6 +1,21 @@
 # Trainingschronik
 
-Ein Trainingstagebuch als einzelne HTML-Datei (`index.html`) für Laufen, Trail, Skitour, Rad und Kraft. Gedacht als Artefakt in Claude Desktop, läuft aber auch in jedem Browser.
+Ein Trainingstagebuch als kleine Web-App für Laufen, Trail, Skitour, Rad und Kraft. Gedacht als Artefakt in Claude Desktop, läuft aber auch in jedem Browser, ganz ohne Installation oder Bauschritt.
+
+## Was liegt wo?
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | die Seite selbst (Aufbau, Formulare, Tabellen); diese Datei öffnest du |
+| `js/config.js` | **deine Ziele und dein Trainingsplan**, die einzige Datei, die du anpassen musst |
+| `css/chronik.css` | Aussehen: Farben, Schriften, Handy-Ansicht |
+| `js/app.js` | Anzeige: Wochenumfänge, Diagramm, Plan, Zonen, Jahresbilanz, Formular |
+| `js/speicher.js` | Speichern der Einheiten und Einstellungen |
+| `js/import.js` | GPX- und TCX-Dateien einlesen |
+| `js/garmin.js` | Abgleich mit der Garmin-Erweiterung |
+| `js/start.js` | Start der App, wird als Letztes geladen |
+
+Die Dateien gehören zusammen: Kopierst du die Chronik woandershin, nimm immer den ganzen Ordner `chronik/` mit.
 
 ## Was sie kann
 
@@ -16,16 +31,16 @@ In Claude Desktop ruft die App die Erweiterung „Garmin Connect“ aus diesem R
 
 ## Wo die Daten liegen
 
-Nicht in dieser Datei und nicht im Repo. Als Claude-Artefakt speichert die App Einheiten und Einstellungen im Artefakt-Speicher deines Kontos, im normalen Browser im `localStorage`. Der Code enthält keine Trainingsdaten.
+Nicht in diesen Dateien und nicht im Repo. Als Claude-Artefakt speichert die App Einheiten und Einstellungen im Artefakt-Speicher deines Kontos, im normalen Browser im `localStorage`. Der Code enthält keine Trainingsdaten.
 
 ## Starten
 
-- **In Claude Desktop:** Claude bitten, `chronik/index.html` als Artefakt zu veröffentlichen, und es dort öffnen. Nur so klappt der Garmin-Abgleich.
-- **Im Browser:** `index.html` doppelklicken. Eintragen, GPX-Import und alle Auswertungen funktionieren, der Garmin-Abgleich nicht.
+- **In Claude Desktop:** Claude bitten, den Ordner `chronik/` (alle Dateien, mit `index.html` als Startseite) als Artefakt zu veröffentlichen, und es dort öffnen. Nur so klappt der Garmin-Abgleich.
+- **Im Browser:** `index.html` im Ordner `chronik/` doppelklicken. Eintragen, GPX-Import und alle Auswertungen funktionieren, der Garmin-Abgleich nicht.
 
 ## Eigene Ziele und eigenen Plan eintragen
 
-Ganz oben im `<script>`-Teil steht ein Block **Konfiguration** mit Beispielwerten:
+Öffne `js/config.js` mit einem Texteditor (Windows: Rechtsklick → Öffnen mit → Editor, Mac: TextEdit). Dort stehen Beispielwerte:
 
 | Wert | Bedeutung |
 |---|---|
