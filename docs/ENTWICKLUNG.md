@@ -17,31 +17,34 @@ The server runs **only locally** on your computer (Windows or macOS), over stdio
 
 ## Releasing a new version (maintainers)
 
-Versions follow [SemVer](https://semver.org). Every pull request with a `feat`, `fix`, `refactor` or `perf` title raises the version itself (in `manifest.json` and `pyproject.toml`) and adds a `## [X.Y.Z]` section to the [CHANGELOG](../CHANGELOG.md); `docs`/`test`/`build`/`ci`/`chore` keep the version. The workflow [`pr-check.yml`](../.github/workflows/pr-check.yml) checks this on every pull request (run it locally with `python scripts/check_version.py --base origin/main --title "<PR title>"`), together with the offline unit tests. It also builds a test package: open the run in the **Actions** tab, download `garmin-test-pr<N>-v<version>` under *Artifacts*, unzip it and double-click `garmin.mcpb`. Merge pull requests with **squash merge**, so the PR title becomes the commit message. Rules: [`.claude/rules/commits.md`](../.claude/rules/commits.md).
+Branch flow: `main` ← merge `develop` ← new features.
 
-After the merge, every version gets a git tag `vX.Y.Z`. Pushing the tag starts the GitHub Action [`release.yml`](../.github/workflows/release.yml), which checks that the tag matches the version in `manifest.json` / `pyproject.toml`, runs a smoke test, builds `garmin.mcpb` and publishes it as a GitHub release.
+- New features and fixes are committed directly to `develop` as [Conventional Commits](https://www.conventionalcommits.org); user-facing changes go into the [CHANGELOG](../CHANGELOG.md) under "Unveröffentlicht". The workflow [`develop-check.yml`](../.github/workflows/develop-check.yml) checks every push (commit format since the last release, offline unit tests). Locally: `python scripts/check_version.py --base origin/main --lint`.
+- `main` only holds released versions; the only way in is the release pull request from `develop`.
+
+Versions follow [SemVer](https://semver.org): the highest commit since the last release decides (`feat` → minor, `fix`/`refactor`/`perf` → patch, `!` or `BREAKING CHANGE` → major, `docs`/`test`/`build`/`ci`/`chore` → none). Rules: [`.claude/rules/commits.md`](../.claude/rules/commits.md).
+
+**Release:** on `develop`, commit `chore(release): vX.Y.Z` (new version in `manifest.json` and `pyproject.toml`, "Unveröffentlicht" renamed to `## [X.Y.Z]` in the CHANGELOG). Then open a pull request `develop` → `main` with the same title. [`pr-check.yml`](../.github/workflows/pr-check.yml) checks that it comes from `develop`, that the version matches the highest commit level, the CHANGELOG section and the tests, and builds a test package (Actions tab → run → *Artifacts* → `garmin-test-pr<N>-v<version>`, unzip, double-click `garmin.mcpb`). Merge it with **Create a merge commit** (not squash, so both branches stay in sync). The GitHub Action [`release.yml`](../.github/workflows/release.yml) then sees a version on `main` without a tag, runs a smoke test, builds `garmin.mcpb`, creates the tag `vX.Y.Z` and publishes the release with the notes from the CHANGELOG. If the version is already tagged, it does nothing. No terminal needed.
+
+Fallback by hand (e.g. to release an older commit): push a tag `vX.Y.Z` that matches `manifest.json`.
 
 ```powershell
 # Windows
-.\scripts\release.ps1 -Version 1.2.0 -Push
+.\scripts\release.ps1 -Version 1.2.1 -Push
 ```
 
 ```bash
 # macOS / Linux
 git checkout main && git pull
-git tag -a v1.2.0 -m "Release v1.2.0" && git push origin v1.2.0
+git tag -a v1.2.1 -m "Release v1.2.1" && git push origin v1.2.1
 ```
 
-Without a terminal: on GitHub open *Releases → Draft a new release*, create the tag `v1.2.0` on `main` and publish; the workflow then attaches `garmin.mcpb`.
-
-`scripts/release.ps1` sets the version in both files if it is not already set, commits, creates the tag and (with `-Push`) pushes commit and tag. Without `-Push` everything stays local. A release can be rebuilt later from the **Actions** tab (*Release → Run workflow*, enter the tag).
+Without a terminal: on GitHub open *Releases → Draft a new release*, create the tag on `main` and publish; the workflow then attaches `garmin.mcpb`. A release can be rebuilt later from the **Actions** tab (*Release → Run workflow*, enter the tag).
 
 ---
 
 ## Contributing
 
 Issues and pull requests welcome. Areas of interest:
-- Linux installer (macOS has `install.command`; on Linux `scripts/install.sh` works but writes to `~/.config/Claude`, untested with a real Claude client)
-- Testing `install.command` on more macOS versions (Intel and Apple Silicon)
 - Additional tools (sleep details, hydration, women's health metrics, swim-specific dynamics)
 - Pinning more activity type keys in the swim/bike/run buckets

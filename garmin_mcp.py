@@ -3173,7 +3173,7 @@ def _interactive_login() -> None:
             print("", file=sys.stderr)
             print("ERROR: Garmin rejected your credentials (401 Unauthorized).", file=sys.stderr)
             print("       Check GARMIN_EMAIL in .env and re-run (you will be asked", file=sys.stderr)
-            print("       for the password):  install.bat -Reconfigure", file=sys.stderr)
+            print("       for the password):  python garmin_mcp.py login", file=sys.stderr)
             sys.exit(1)
         # For anything else, give the original message but skip the stack trace
         print("", file=sys.stderr)

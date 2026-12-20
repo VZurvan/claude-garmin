@@ -4,6 +4,14 @@ Alle wichtigen Änderungen an claude-garmin. Format nach [Keep a Changelog](http
 
 ## [Unveröffentlicht]
 
+### Geändert
+- Branch-Regel `main` ← `develop` ← neue Features: Features direkt auf `develop`, nach `main` nur der Release-PR von `develop`. Neue Prüfung `develop-check.yml` für jeden Push auf `develop`; der Release-PR prüft die Version gegen den höchsten Rang aller Commits.
+- Release automatisch: Nach dem Merge nach `main` setzt `release.yml` den Tag `vX.Y.Z` selbst, baut `garmin.mcpb` und übernimmt die Release-Notizen aus dem CHANGELOG.
+
+### Entfernt
+- Skript-Installer und -Deinstaller (`install.bat`, `install.command`, `uninstall.bat`, `uninstall.command`, `scripts/install.*`, `scripts/uninstall.*`). Installiert wird nur noch über die Erweiterung `garmin.mcpb`. Eine alte Skript-Installation entfernst du von Hand, die Anleitung steht in `docs/SCHNELLSTART.md`; die manuelle Einrichtung (z. B. für Claude Code) in `docs/INSTALLATION.md` für Windows und Mac.
+- Slash-Befehl `/activities` für Claude Code (`.claude/commands/`). In Claude Desktop gibt es dafür den fertigen Befehl „Aktivitäten seit Datum“ der Erweiterung (Chatfeld → **+** → **garmin**).
+
 ## [1.2.1] – 2026-12-20
 
 ### Behoben
