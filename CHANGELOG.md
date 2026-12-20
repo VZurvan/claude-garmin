@@ -4,6 +4,8 @@ Alle wichtigen Änderungen an garmin-connect-mcp. Format nach [Keep a Changelog]
 
 ## [Unveröffentlicht]
 
+## [1.2.2] – 2026-12-20
+
 ### Geändert
 - Das Repo heißt jetzt `garmin-connect-mcp` (vorher `claude-garmin`), weil der Server auch mit anderen MCP-Clients läuft. Alte Links leitet GitHub weiter; die installierte Erweiterung „Garmin Connect“ und ihre Einstellungen bleiben unverändert.
 - Interner Umbau: Der Server liegt jetzt als Paket in `src/garmin_connect_mcp/`, aufgeteilt nach Themen (Anmeldung, Helfer, Tools, Prompts). `garmin_mcp.py` bleibt als Startdatei, Tools, Prompts und Einrichtung ändern sich nicht.
