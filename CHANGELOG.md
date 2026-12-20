@@ -5,6 +5,7 @@ Alle wichtigen Änderungen an claude-garmin. Format nach [Keep a Changelog](http
 ## [Unveröffentlicht]
 
 ### Geändert
+- Interner Umbau: Der Server liegt jetzt als Paket in `src/claude_garmin/`, aufgeteilt nach Themen (Anmeldung, Helfer, Tools, Prompts). `garmin_mcp.py` bleibt als Startdatei, Tools, Prompts und Einrichtung ändern sich nicht.
 - Branch-Regel `main` ← `develop` ← neue Features: Features direkt auf `develop`, nach `main` nur der Release-PR von `develop`. Neue Prüfung `develop-check.yml` für jeden Push auf `develop`; der Release-PR prüft die Version gegen den höchsten Rang aller Commits.
 - Release automatisch: Nach dem Merge nach `main` setzt `release.yml` den Tag `vX.Y.Z` selbst, baut `garmin.mcpb` und übernimmt die Release-Notizen aus dem CHANGELOG.
 

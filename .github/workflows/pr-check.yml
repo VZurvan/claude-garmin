@@ -63,7 +63,7 @@ jobs:
         run: pip install -r requirements.txt pytest
 
       - name: Syntax check
-        run: python -m py_compile garmin_mcp.py garmin_personal_api.py
+        run: python -m compileall -q garmin_mcp.py src
 
       - name: Unit tests (offline)
         run: |
