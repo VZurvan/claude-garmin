@@ -14,6 +14,7 @@ Usage:
 import json
 import sys
 import time
+from datetime import date, timedelta
 from pathlib import Path
 
 # The server package lives in src/garmin_connect_mcp/, one level above tests/.
@@ -44,6 +45,9 @@ TOOLS = {
     "fitness":       ("get_fitness",          health.get_fitness,              ()),
     "load":          ("get_recent_load",      activities.get_recent_load,      (28,)),
     "activities":    ("get_activities",       activities.get_activities,       (14,)),
+    "activities_range": ("get_activities",    activities.get_activities,
+                         (0, (date.today() - timedelta(days=60)).isoformat(),
+                          (date.today() - timedelta(days=30)).isoformat())),
     "training_load": ("get_training_load",    health.get_training_load,        ()),
     "stress":        ("get_stress_data",      health.get_stress_data,          (7,)),
     "records":       ("get_personal_records", activities.get_personal_records, ()),

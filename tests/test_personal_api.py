@@ -250,3 +250,22 @@ def test_body_battery_levels_from_values_array():
 def test_probe_methods_never_raises():
     c = gpa.PersonalApiClient(FAKE_KEY, transport=FakeTransport({}))
     assert all("ok" in m for m in c.probe_methods())
+
+
+def test_activities_by_date_sends_dates_and_stops_before_start():
+    calls = []
+
+    class T(FakeTransport):
+        def __call__(self, method, url, headers):
+            if url.endswith(gpa.TOKEN_PATH):
+                return super().__call__(method, url, headers)
+            calls.append(url)
+            # Pretend the host ignores the dates: a full page, the last one older than startdate.
+            day = "2026-12-05" if "start=0&" in url else "2026-11-20"
+            return 200, json.dumps([{"activityId": i, "startTimeLocal": f"{day} 08:00:00"}
+                                    for i in range(100)]).encode()
+
+    c = gpa.PersonalApiClient(FAKE_KEY, transport=T({}))
+    assert len(c.get_activities_by_date("2026-12-01", "2026-12-15")) == 200
+    assert len(calls) == 2
+    assert "startDate=2026-12-01" in calls[0] and "endDate=2026-12-15" in calls[0]

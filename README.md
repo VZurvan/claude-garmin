@@ -41,7 +41,7 @@ Die Trainingschronik einrichten: [chronik/README.md](chronik/README.md).
 | `garmin_mcp.py` | Startdatei des MCP-Servers (für die Erweiterung und die manuelle Einrichtung) |
 | `src/garmin_connect_mcp/` | der MCP-Server: Anmeldung, Tools nach Themen in `tools/`, Prompts, optionaler API-Schlüssel (`personal_api.py`) |
 | `manifest.json`, `pyproject.toml`, `requirements.txt` | Paket-Infos und Abhängigkeiten, auch für das `.mcpb`-Paket |
-| `chronik/` | Trainingschronik-App (`index.html`) und ihre Anleitung |
+| `chronik/` | Trainingschronik-App: `index.html` zum Öffnen, eigene Ziele und Plan in `js/config.js`, Aussehen in `css/`, Logik in `js/`; dazu die Anleitung |
 | `docs/` | Anleitungen: Schnellstart, Installation, Tools, Fehlerhilfe, Entwicklung |
 | `scripts/` | Entwickler-Skripte: `.mcpb` bauen, Versions-Check, Release |
 | `tests/` | `smoke_tools.py`: Rauchtest gegen dein echtes Garmin-Konto; `test_*.py`: Offline-Tests (`python -m pytest tests`) |

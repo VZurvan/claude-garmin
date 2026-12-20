@@ -28,7 +28,7 @@ Claude calls them automatically as needed — you don't have to memorize them, b
 | `get_recovery` | training readiness, HRV (7 days), sleep (7 days), body battery, resting HR, training status |
 | `get_fitness` | VO2max running/cycling, cycling FTP, race predictions (5K/10K/HM/marathon) |
 | `get_recent_load(days=28)` | per-sport aggregates (swim, bike, run, ski touring, hiking): sessions, km, minutes, elevation gain, average HR |
-| `get_activities(days=14)` | multisport activity list with details (pace, power, HR, duration) |
+| `get_activities(days=14, start_date="", end_date="")` | multisport activity list with details (pace, power, HR, duration); with `start_date`/`end_date` (YYYY-MM-DD) any period, e.g. "all sessions from 1 to 15 December" |
 | `get_running_dynamics(activity_id)` | cadence, ground contact, vertical oscillation, stride for one run |
 | `get_training_load` | acute / chronic load, ACWR ratio, base/tempo/threshold/anaerobic breakdown |
 | `get_stress_data(days=7)` | daily stress (rest/low/medium/high minutes) |

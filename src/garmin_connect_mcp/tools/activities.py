@@ -113,28 +113,46 @@ def _normalize_activity(activity: dict[str, Any]) -> dict[str, Any] | None:
     return out
 
 
-def _fetch_recent_activities(client: Any, days: int) -> list[dict[str, Any]]:
-    """Fetch activities and filter to those within the last `days` days.
+def _fetch_activities_between(
+    client: Any, start: str, end: str | None = None
+) -> list[dict[str, Any]]:
+    """Fetch activities whose local start date lies in [start, end].
 
-    Garmin's API has no server-side date filter, so we pull a wide page
-    (limit 200) and filter client-side. 200 covers even ~6 sessions/day
-    for an entire month.
+    Dates are YYYY-MM-DD; end=None means "up to now". Uses Garmin's
+    server-side date search (garminconnect pages it in chunks of 20), so
+    there is no cap on how far back we can go; the old single
+    get_activities(0, 200) call silently stopped after 200 activities.
+
+    The server-side window is padded by one day on each side and the
+    exact bounds are applied on startTimeLocal, so time-zone or
+    inclusive/exclusive quirks of the endpoint cannot drop activities.
     """
-    raw = _safe(lambda: client.get_activities(0, 200), default=[]) or []
-    cutoff = (date.today() - timedelta(days=days)).isoformat()
+    query_start = (date.fromisoformat(start) - timedelta(days=1)).isoformat()
+    query_end = (
+        (date.fromisoformat(end) + timedelta(days=1)).isoformat() if end else None
+    )
+    raw = _safe(
+        lambda: client.get_activities_by_date(query_start, query_end), default=[]
+    ) or []
     activities: list[dict[str, Any]] = []
     for activity in raw:
         if not isinstance(activity, dict):
             continue
-        start = activity.get("startTimeLocal") or ""
         # ISO strings sort lexicographically, so a string compare on YYYY-MM-DD works
-        if start[:10] < cutoff:
+        day = (activity.get("startTimeLocal") or "")[:10]
+        if day < start or (end and day > end):
             continue
         normalized = _normalize_activity(activity)
         if normalized:
             activities.append(normalized)
     activities.sort(key=lambda a: a.get("date") or "", reverse=True)
     return activities
+
+
+def _fetch_recent_activities(client: Any, days: int) -> list[dict[str, Any]]:
+    """Fetch activities from the last `days` days (cutoff day inclusive)."""
+    cutoff = (date.today() - timedelta(days=days)).isoformat()
+    return _fetch_activities_between(client, cutoff)
 
 
 # ---------------------------------------------------------------------------
@@ -200,8 +218,10 @@ def get_recent_load(days: int = 28) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 @mcp.tool()
-def get_activities(days: int = 14) -> dict[str, Any]:
-    """List recent activities of every sport with normalized details.
+def get_activities(
+    days: int = 14, start_date: str = "", end_date: str = ""
+) -> dict[str, Any]:
+    """List activities of every sport with normalized details.
 
     Covers swim/bike/run, ski touring, hiking AND strength, yoga,
     mindfulness, HIIT, walk, etc.
@@ -222,12 +242,38 @@ def get_activities(days: int = 14) -> dict[str, Any]:
         get_swim_session, get_bike_session, get_mindfulness_session,
         or get_intervals_session for deep per-sport analysis)
 
-    Default window is 14 days. Use this to discuss specific recent
-    sessions or to find an activity_id for further analysis.
+    Default window is the last 14 days. For a specific period pass
+    start_date and optionally end_date (YYYY-MM-DD, both inclusive),
+    e.g. start_date="2026-12-01", end_date="2026-12-15"; `days` is then
+    ignored. There is no limit on how far back you can go, but keep the
+    window narrow (a week, a month or a season), since every activity
+    adds output.
+
+    Use this to discuss specific sessions, for weekly or monthly reviews,
+    or to find an activity_id for further analysis.
     """
+    if not start_date:
+        if end_date:
+            return {"error": "end_date needs a start_date (YYYY-MM-DD)"}
+        client = _get_client()
+        activities = _fetch_recent_activities(client, days)
+        return {"period_days": days, "count": len(activities), "activities": activities}
+
+    try:
+        start = date.fromisoformat(start_date.strip()).isoformat()
+        end = date.fromisoformat(end_date.strip()).isoformat() if end_date.strip() else None
+    except ValueError:
+        return {"error": "start_date and end_date must be YYYY-MM-DD"}
+    if end and end < start:
+        return {"error": "end_date must not be before start_date"}
     client = _get_client()
-    activities = _fetch_recent_activities(client, days)
-    return {"period_days": days, "count": len(activities), "activities": activities}
+    activities = _fetch_activities_between(client, start, end)
+    return {
+        "start_date": start,
+        "end_date": end or _today_iso(),
+        "count": len(activities),
+        "activities": activities,
+    }
 
 
 # ---------------------------------------------------------------------------
