@@ -14,13 +14,13 @@ import time
 
 import pytest
 
-# The server package lives in src/claude_garmin/, one level above tests/.
+# The server package lives in src/garmin_connect_mcp/, one level above tests/.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 
-import claude_garmin.personal_api as gpa  # noqa: E402
-from claude_garmin import auth, helpers, login  # noqa: E402
-from claude_garmin.__main__ import mcp  # noqa: E402
-from claude_garmin.tools import health  # noqa: E402
+import garmin_connect_mcp.personal_api as gpa  # noqa: E402
+from garmin_connect_mcp import auth, helpers, login  # noqa: E402
+from garmin_connect_mcp.__main__ import mcp  # noqa: E402
+from garmin_connect_mcp.tools import health  # noqa: E402
 
 FAKE_KEY = "test-key-not-real"
 

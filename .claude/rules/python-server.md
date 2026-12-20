@@ -7,7 +7,7 @@ paths:
 # Regeln für den MCP-Server
 
 ## Wo was liegt
-- Der Server ist das Paket `src/claude_garmin/`; `garmin_mcp.py` im Hauptordner startet es nur und bleibt so klein.
+- Der Server ist das Paket `src/garmin_connect_mcp/`; `garmin_mcp.py` im Hauptordner startet es nur und bleibt so klein.
 - Neue Tools kommen in das passende Themenmodul unter `tools/` (`health`, `activities`, `plans`, `sessions`); ein neues Modul dort auch in `tools/__init__.py` eintragen.
 - Gemeinsame Helfer gehören nach `helpers.py`, Anmeldung nach `auth.py`, Prompts nach `prompts.py`.
 - Helfer und Tools per Namen importieren (`from ..helpers import _safe`). Tests patchen deshalb im Modul, das den Namen nutzt (z. B. `auth._client`, `auth._login_with_recovery`).

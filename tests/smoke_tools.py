@@ -16,10 +16,10 @@ import sys
 import time
 from pathlib import Path
 
-# The server package lives in src/claude_garmin/, one level above tests/.
+# The server package lives in src/garmin_connect_mcp/, one level above tests/.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from claude_garmin.tools import activities, health  # noqa: E402
+from garmin_connect_mcp.tools import activities, health  # noqa: E402
 
 
 def _run(name: str, fn, *args):

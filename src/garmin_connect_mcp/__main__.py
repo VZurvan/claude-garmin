@@ -1,4 +1,4 @@
-"""Entry point: `python -m claude_garmin` runs the MCP server, `... login` signs in from a terminal."""
+"""Entry point: `python -m garmin_connect_mcp` runs the MCP server, `... login` signs in from a terminal."""
 from __future__ import annotations
 
 import sys

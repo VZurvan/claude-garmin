@@ -1,7 +1,7 @@
 """
 Garmin Connect MCP server for Claude Desktop: starter script.
 
-The server code lives in the package `src/claude_garmin/`. This file only
+The server code lives in the package `src/garmin_connect_mcp/`. This file only
 puts `src/` on the import path and starts it, so existing setups keep
 working unchanged:
 
@@ -26,7 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 
-from claude_garmin.__main__ import main, mcp  # noqa: E402,F401
+from garmin_connect_mcp.__main__ import main, mcp  # noqa: E402,F401
 
 if __name__ == "__main__":
     main()

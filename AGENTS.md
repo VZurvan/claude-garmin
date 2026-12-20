@@ -3,7 +3,7 @@
 Projektanweisungen für KI-Assistenten (Claude Code, Kilo, Codex, Cursor …). Diese Datei ist der Wegweiser; die Details stehen in `.claude/rules/`. Claude Code lädt sie automatisch, andere Werkzeuge lesen bitte die passende Datei aus der Tabelle, bevor sie etwas ändern.
 
 ## Projekt
-Ein lokaler MCP-Server (Paket `src/claude_garmin/`, Start über `garmin_mcp.py`), der Garmin-Connect-Daten (Erholung, Fitness, Belastung, Aktivitäten, Pläne) in Claude Desktop bringt, dazu die Trainingschronik (`chronik/index.html`) als Web-App. Zielgruppe sind Sportlerinnen und Sportler ohne Programmierkenntnisse, auf Windows und macOS.
+Ein lokaler MCP-Server (Paket `src/garmin_connect_mcp/`, Start über `garmin_mcp.py`), der Garmin-Connect-Daten (Erholung, Fitness, Belastung, Aktivitäten, Pläne) in Claude Desktop bringt, dazu die Trainingschronik (`chronik/index.html`) als Web-App. Zielgruppe sind Sportlerinnen und Sportler ohne Programmierkenntnisse, auf Windows und macOS.
 
 ## Wo steht was?
 | Thema | Datei |

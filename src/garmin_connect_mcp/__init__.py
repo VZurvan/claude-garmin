@@ -9,5 +9,5 @@ The server is split into small modules:
     tools/            the Garmin data tools, grouped by topic
     prompts.py        ready-made prompts
     personal_api.py   client for Garmin's personal API key
-    __main__.py       entry point (`python -m claude_garmin [login]`)
+    __main__.py       entry point (`python -m garmin_connect_mcp [login]`)
 """
