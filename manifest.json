@@ -6,14 +6,14 @@
   "description": "Chat with Claude about your real Garmin data: recovery, training load, activities, fitness and plans.",
   "long_description": "Brings your Garmin Connect data into Claude Desktop. After installing, ask Claude \"Connect me to Garmin\": a login page opens in your browser (your password is only sent to Garmin and never stored or typed into the chat). Then pick a ready-made prompt from the + menu, e.g. *Recovery today*, *Weekly review* or *Activities since date*.",
   "author": {
-    "name": "claude-garmin contributors"
+    "name": "garmin-connect-mcp contributors"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/VZurvan/claude-garmin"
+    "url": "https://github.com/VZurvan/garmin-connect-mcp"
   },
-  "homepage": "https://github.com/VZurvan/claude-garmin",
-  "support": "https://github.com/VZurvan/claude-garmin/issues",
+  "homepage": "https://github.com/VZurvan/garmin-connect-mcp",
+  "support": "https://github.com/VZurvan/garmin-connect-mcp/issues",
   "license": "MIT",
   "keywords": ["garmin", "fitness", "training", "running", "cycling", "triathlon"],
   "privacy_policies": ["https://www.garmin.com/en-US/privacy/connect/"],

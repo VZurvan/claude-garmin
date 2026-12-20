@@ -1,5 +1,5 @@
 [project]
-name = "claude-garmin"
+name = "garmin-connect-mcp"
 version = "1.2.1"
 description = "Garmin Connect MCP server for Claude Desktop"
 readme = "README.md"
