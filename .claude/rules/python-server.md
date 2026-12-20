@@ -1,10 +1,16 @@
 ---
 paths:
   - "garmin_mcp.py"
-  - "garmin_personal_api.py"
+  - "src/**/*.py"
   - "tests/**/*.py"
 ---
 # Regeln für den MCP-Server
+
+## Wo was liegt
+- Der Server ist das Paket `src/claude_garmin/`; `garmin_mcp.py` im Hauptordner startet es nur und bleibt so klein.
+- Neue Tools kommen in das passende Themenmodul unter `tools/` (`health`, `activities`, `plans`, `sessions`); ein neues Modul dort auch in `tools/__init__.py` eintragen.
+- Gemeinsame Helfer gehören nach `helpers.py`, Anmeldung nach `auth.py`, Prompts nach `prompts.py`.
+- Helfer und Tools per Namen importieren (`from ..helpers import _safe`). Tests patchen deshalb im Modul, das den Namen nutzt (z. B. `auth._client`, `auth._login_with_recovery`).
 
 ## Aufbau eines Tools
 - Tool-Namen und -Parameter nicht ändern ohne Rückfrage: Claude-Desktop-Nutzer verlassen sich darauf (sonst Breaking Change, siehe `commits.md`).
@@ -25,5 +31,5 @@ paths:
 - Fehlermeldungen an Nutzer sind freundlich und sagen, was zu tun ist (Vorbild: `_friendly_login_error`). Keine Stacktraces, keine Tokens in Ausgaben oder Logs.
 
 ## Nach jeder Änderung
-- `python -m py_compile garmin_mcp.py garmin_personal_api.py` und `python -m pytest tests` müssen durchlaufen.
+- `python -m compileall -q garmin_mcp.py src` und `python -m pytest tests` müssen durchlaufen.
 - Neues oder geändertes Tool → `docs/TOOLS.md` und, falls sinnvoll, `tests/smoke_tools.py` ergänzen.

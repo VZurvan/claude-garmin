@@ -3,7 +3,7 @@
 | Zweck | Befehl |
 |---|---|
 | Abhängigkeiten | `pip install -r requirements.txt` |
-| Syntax-Check | `python -m py_compile garmin_mcp.py garmin_personal_api.py` |
+| Syntax-Check | `python -m compileall -q garmin_mcp.py src` |
 | Unit-Tests (ohne Netz) | `python -m pytest tests` |
 | Commit-Format auf `develop` | `python scripts/check_version.py --base origin/main --lint` |
 | Versions-Check Release-PR | `python scripts/check_version.py --base origin/main --title "chore(release): vX.Y.Z" --commits` |
