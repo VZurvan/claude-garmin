@@ -4,6 +4,8 @@ Alle wichtigen Änderungen an garmin-connect-mcp. Format nach [Keep a Changelog]
 
 ## [Unveröffentlicht]
 
+## [1.3.0] – 2026-12-20
+
 ### Neu
 - `get_activities` kann jetzt Aktivitäten aus einem bestimmten Zeitraum abrufen (`start_date`, `end_date`, Format JJJJ-MM-TT), zum Beispiel „alle Einheiten vom 1. bis 15. Dezember“ für Wochen- oder Monatsbilanzen. Ohne Datum bleibt alles wie bisher (`days`). Funktioniert auch mit dem API-Schlüssel.
 

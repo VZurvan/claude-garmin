@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "garmin",
   "display_name": "Garmin Connect",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "description": "Chat with Claude about your real Garmin data: recovery, training load, activities, fitness and plans.",
   "long_description": "Brings your Garmin Connect data into Claude Desktop. After installing, ask Claude \"Connect me to Garmin\": a login page opens in your browser (your password is only sent to Garmin and never stored or typed into the chat). Then pick a ready-made prompt from the + menu, e.g. *Recovery today*, *Weekly review* or *Activities since date*.",
   "author": {
