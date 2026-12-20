@@ -89,7 +89,7 @@ class CommitLevelTests(unittest.TestCase):
         self.assertEqual(level, "major")
 
     def test_merge_commits_are_skipped(self):
-        level, problems = cv.highest_level(["Merge pull request #8 from a/b\n\nfeat: x", "Merge branch 'main' into develop", "docs: y"])
+        level, problems = cv.highest_level(["Merge pull request #8 from a/b\n\nfeat: x", "Merge branch 'main' into develop", "Merge 0ea90e11c4f7a26da9ef268ee74add11624c1376 into 599d5e1828dacfb3e673df288fd134bfd57700eb", "docs: y"])
         self.assertEqual((level, problems), (None, []))
 
     def test_bad_commit_is_reported(self):

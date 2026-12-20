@@ -37,8 +37,9 @@ TITLE_RE = re.compile(r"^(?P<type>[a-z]+)(\([a-z0-9_./-]+\))?(?P<bang>!)?: \S.*$
 LEVEL_BY_TYPE = {"feat": "minor", "fix": "patch", "refactor": "patch", "perf": "patch"}
 RANK = {None: 0, "patch": 1, "minor": 2, "major": 3}
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-# Merge commits are made by git or GitHub, not written by hand.
-MERGE_RE = re.compile(r"^(Merge (pull request|branch|remote-tracking branch)|Revert \")")
+# Merge commits are made by git or GitHub, not written by hand (including the
+# temporary "Merge <sha> into <sha>" commit that Actions checks out for a PR).
+MERGE_RE = re.compile(r"^(Merge |Revert \")")
 
 
 def parse_version(text: str) -> tuple[int, int, int]:
