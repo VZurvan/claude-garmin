@@ -46,7 +46,7 @@ Die Trainingschronik einrichten: [chronik/README.md](chronik/README.md).
 | `chronik/` | Trainingschronik-App (`index.html`) und ihre Anleitung |
 | `docs/` | Anleitungen: Schnellstart, Installation, Tools, Fehlerhilfe, Entwicklung |
 | `scripts/` | Skripte: Installation und Deinstallation (PowerShell für Windows, Bash für macOS), `.mcpb` bauen, Release |
-| `tests/` | `test_tools.py`: Rauchtest gegen dein echtes Garmin-Konto; `test_personal_api.py` und `test_secret_guard.py`: Offline-Tests |
+| `tests/` | `smoke_tools.py`: Rauchtest gegen dein echtes Garmin-Konto; `test_*.py`: Offline-Tests (`python -m pytest tests`) |
 | `.claude/commands/` | Slash-Befehl `/activities` für Claude Code (kopieren die Installer zu dir) |
 | `CLAUDE.md`, `.claude/` | Anweisungen für Claude Code beim Weiterentwickeln: Regeln, Skills, Reviewer, Secret-Guard |
 | `CHANGELOG.md` | was sich in welcher Version geändert hat |
@@ -82,8 +82,7 @@ Ein Secret-Guard (`.claude/hooks/secret_guard.py`) verhindert, dass Passwörter,
 Unit-Tests ohne Garmin-Login:
 
 ```bash
-python -m unittest discover -s tests -p "test_*guard*.py"
-python -m pytest tests/test_personal_api.py
+python -m pytest tests
 ```
 
 ## Konventionen
