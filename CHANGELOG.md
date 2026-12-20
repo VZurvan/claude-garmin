@@ -4,6 +4,11 @@ Alle wichtigen Änderungen an claude-garmin. Format nach [Keep a Changelog](http
 
 ## [Unveröffentlicht]
 
+## [1.2.1] – 2026-12-20
+
+### Behoben
+- API-Schlüssel-Modus: Status, Erweiterungs-Einstellung und Doku nannten HRV als verfügbar; Garmin liefert HRV über den persönlichen Schlüssel aber nicht.
+
 ## [1.2.0] – 2026-12-20
 
 ### Neu
