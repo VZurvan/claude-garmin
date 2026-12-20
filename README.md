@@ -50,7 +50,7 @@ Die Trainingschronik einrichten: [chronik/README.md](chronik/README.md).
 | `.claude/commands/` | Slash-Befehl `/activities` für Claude Code (kopieren die Installer zu dir) |
 | `CLAUDE.md`, `.claude/` | Anweisungen für Claude Code beim Weiterentwickeln: Regeln, Skills, Reviewer, Secret-Guard |
 | `CHANGELOG.md` | was sich in welcher Version geändert hat |
-| `.github/workflows/` | baut bei einem Versions-Tag das Release |
+| `.github/workflows/` | prüft jeden Pull Request (Version, Tests) und baut bei einem Versions-Tag das Release |
 
 ## Dokumentation
 
@@ -75,7 +75,7 @@ Wer am Repo arbeitet, bekommt in [Claude Code](https://claude.com/claude-code) a
 | `/check [Fokus]` | Änderungen read-only gegen die Regeln prüfen (Subagent `reviewer`), Funde nach 🔴 Muss · 🟡 Sollte · 🟢 Hinweis |
 | `/tool <name> <was>` | neues Garmin-Tool nach Projektmuster anlegen, mit Plan, Doku und CHANGELOG |
 | `/doku [Thema]` | Doku an die Änderungen anpassen, für Einsteiger und für Windows und Mac |
-| `/release [Version]` | Version aus den Commits bestimmen, CHANGELOG pflegen, Release-Befehl vorschlagen |
+| `/release [Version]` | Version für den PR bestimmen, CHANGELOG pflegen, nach dem Merge den Release-Tag vorschlagen |
 
 Ein Secret-Guard (`.claude/hooks/secret_guard.py`) verhindert, dass Passwörter, Tokens oder Schlüssel in Repo-Dateien landen. Berechtigungen stehen in `.claude/settings.json`: `.env` und der Token-Ordner `~/.garminconnect` sind tabu, Commit und Push nur mit Rückfrage. Persönliche Ergänzungen gehören in `CLAUDE.local.md` (wird nicht eingecheckt).
 
@@ -89,7 +89,7 @@ python -m pytest tests/test_personal_api.py
 ## Konventionen
 
 - **Commits:** Conventional Commits (`feat(server): add sleep details tool`), Details in [.claude/rules/commits.md](.claude/rules/commits.md).
-- **Versionen:** SemVer als Git-Tag `vX.Y.Z`; der Tag baut das Release. Änderungen stehen im [CHANGELOG](CHANGELOG.md).
+- **Versionen:** SemVer. Jeder `feat`- oder `fix`-PR hebt die Version an und steht im [CHANGELOG](CHANGELOG.md), das prüft eine GitHub Action. Nach dem Merge baut der Git-Tag `vX.Y.Z` das Release.
 - **Branches:** `main` ist immer installierbar, Arbeit auf eigenen Branches und per Pull Request.
 - **Daten:** keine Passwörter, Tokens oder echten Trainingsdaten im Repo.
 

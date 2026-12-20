@@ -17,13 +17,24 @@ The server runs **only locally** on your computer (Windows or macOS), over stdio
 
 ## Releasing a new version (maintainers)
 
-Every version gets a git tag `vX.Y.Z`. Pushing the tag starts the GitHub Action [`release.yml`](../.github/workflows/release.yml), which checks that the tag matches the version in `manifest.json` / `pyproject.toml`, runs a smoke test, builds `garmin.mcpb` and publishes it as a GitHub release.
+Versions follow [SemVer](https://semver.org). Every pull request with a `feat`, `fix`, `refactor` or `perf` title raises the version itself (in `manifest.json` and `pyproject.toml`) and adds a `## [X.Y.Z]` section to the [CHANGELOG](../CHANGELOG.md); `docs`/`test`/`build`/`ci`/`chore` keep the version. The workflow [`pr-check.yml`](../.github/workflows/pr-check.yml) checks this on every pull request (run it locally with `python scripts/check_version.py --base origin/main --title "<PR title>"`), together with the offline unit tests. It also builds a test package: open the run in the **Actions** tab, download `garmin-test-pr<N>-v<version>` under *Artifacts*, unzip it and double-click `garmin.mcpb`. Merge pull requests with **squash merge**, so the PR title becomes the commit message. Rules: [`.claude/rules/commits.md`](../.claude/rules/commits.md).
+
+After the merge, every version gets a git tag `vX.Y.Z`. Pushing the tag starts the GitHub Action [`release.yml`](../.github/workflows/release.yml), which checks that the tag matches the version in `manifest.json` / `pyproject.toml`, runs a smoke test, builds `garmin.mcpb` and publishes it as a GitHub release.
 
 ```powershell
+# Windows
 .\scripts\release.ps1 -Version 1.2.0 -Push
 ```
 
-`scripts/release.ps1` sets the version in both files, commits, creates the tag and (with `-Push`) pushes commit and tag. Without `-Push` everything stays local. A release can be rebuilt later from the **Actions** tab (*Release → Run workflow*, enter the tag).
+```bash
+# macOS / Linux
+git checkout main && git pull
+git tag -a v1.2.0 -m "Release v1.2.0" && git push origin v1.2.0
+```
+
+Without a terminal: on GitHub open *Releases → Draft a new release*, create the tag `v1.2.0` on `main` and publish; the workflow then attaches `garmin.mcpb`.
+
+`scripts/release.ps1` sets the version in both files if it is not already set, commits, creates the tag and (with `-Push`) pushes commit and tag. Without `-Push` everything stays local. A release can be rebuilt later from the **Actions** tab (*Release → Run workflow*, enter the tag).
 
 ---
 

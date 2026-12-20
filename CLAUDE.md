@@ -17,6 +17,7 @@ Ein lokaler MCP-Server (`garmin_mcp.py`), der Garmin-Connect-Daten (Erholung, Fi
 | Abhängigkeiten | `pip install -r requirements.txt` |
 | Syntax-Check | `python -m py_compile garmin_mcp.py` |
 | Unit-Tests (ohne Netz) | `python -m unittest discover -s tests -p "test_*guard*.py"` · `python -m pytest tests/test_personal_api.py` |
+| Versions-Check eines PRs | `python scripts/check_version.py --base origin/main --title "<PR-Titel>"` |
 | Rauchtest gegen echtes Garmin-Konto | `python tests/test_tools.py [name]` (braucht Login, nur lokal, nie in CI erzwingen) |
 | `.mcpb` bauen (Windows) | `.\scripts\build_mcpb.ps1` |
 | Release vorbereiten | `.\scripts\release.ps1 -Version X.Y.Z [-Push]` → besser `/release` |
@@ -26,7 +27,7 @@ Ein lokaler MCP-Server (`garmin_mcp.py`), der Garmin-Connect-Daten (Erholung, Fi
 2. **Einsteiger zuerst**: Installation ohne Terminal muss weiter funktionieren; jede Änderung, die Nutzer betrifft, steht verständlich in der Doku.
 3. **Windows und Mac gleich behandeln**: neue Skripte, Pfade und Doku-Schritte immer für beide.
 4. **garminconnect bleibt der Datenweg**; Garmin-Aufrufe über `_safe(...)` kapseln, damit ein fehlender Wert nicht das ganze Tool abbricht.
-5. **Conventional Commits**, Versionen nach SemVer, Änderungen im [CHANGELOG](CHANGELOG.md).
+5. **Conventional Commits**, Versionen nach SemVer: jeder `feat`/`fix`-PR hebt die Version selbst an und steht im [CHANGELOG](CHANGELOG.md) (prüft `pr-check.yml`). Vor Commit, Push, PR, Tag und Merge die Person fragen, mit mindestens drei Vorschlägen für die Commit-Nachricht.
 6. Keine neuen Abhängigkeiten und keine Änderung an Tool-Namen oder -Parametern ohne Rückfrage (Claude-Desktop-Nutzer verlassen sich darauf).
 7. Unklar? Nachfragen statt raten.
 
