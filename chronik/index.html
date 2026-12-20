@@ -566,7 +566,9 @@ async function handleFiles(fs){
   $('fileMsg').textContent='Werte übernommen: prüfen, Bewertung ergänzen und speichern.';$('f-note').focus()}
  else{for(const r of out){if(!r.dur)continue;put({...r,id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),note:'',saved:new Date().toISOString()})}$('fileMsg').textContent=`${out.length} Einheiten importiert.`}
 }
-const GSRV=['host:garmin'];
+const GSRV=['host:Garmin_Connect','host:garmin'];let gSrv=null;
+const SKIP=c=>c==='server_not_connected'||c==='not_in_manifest'||c==='unknown_server';
+async function gCall(m,tool,args){let last=null;for(const srv of gSrv?[gSrv,...GSRV.filter(x=>x!==gSrv)]:GSRV){try{const r=await m.callTool(srv,tool,args);gSrv=srv;return r}catch(e){last=e;if(!SKIP(e?.code))throw e}}throw last}
 let F={};const FDOC=()=>`data/users/${uid}/lists/meta/form`;
 function renderForm(){
  const ds_=Object.keys(F).filter(d=>F[d].hill!=null).sort(),last=ds_[ds_.length-1],L=last?F[last]:null;
@@ -606,11 +608,11 @@ async function syncForm(auto){
  if(!auto)msg('Frage Garmin ab …');
  const pay=r=>{let p=r?.payload;if(!p||typeof p!=='object'){for(const b of r?.content||[])if(b.type==='text'){try{p=JSON.parse(b.text);break}catch(e){}}}return p};
  const N={...F};let got=0,err='';
- try{const r=pay(await m.callTool('host:garmin','get_hill_score',{days:Object.keys(F).length?45:365}));
+ try{const r=pay(await gCall(m,'get_hill_score',{days:Object.keys(F).length?45:365}));
   for(const d of r?.days||[]){if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||typeof d.score!=='number')continue;N[d.date]={...N[d.date],hill:Math.round(d.score),hs:typeof d.strength==='number'?Math.round(d.strength):null,he:typeof d.endurance==='number'?Math.round(d.endurance):null,tr:typeof d.trend==='string'?d.trend.slice(0,20):null};got++}
   if(r?.error&&!got)err='Hill Score: von Garmin nicht verfügbar (Uhr unterstützt ihn evtl. nicht).'}
  catch(e){err=e?.code==='not_in_manifest'?'Diese Seite ist für Hill Score noch nicht freigeschaltet.':'Hill Score nicht abrufbar. Wurde Claude Desktop nach dem Update der Garmin-Erweiterung neu gestartet? (Details: '+(e?.code||e?.message||'Fehler')+')'}
- try{const r=pay(await m.callTool('host:garmin','get_endurance_score',{}));const d=String(r?.date||ds(today())).slice(0,10);
+ try{const r=pay(await gCall(m,'get_endurance_score',{}));const d=String(r?.date||ds(today())).slice(0,10);
   if(typeof r?.score==='number'&&/^\d{4}-\d{2}-\d{2}$/.test(d)){N[d]={...N[d],end:Math.round(r.score),eq:String(r.qualifier||'').slice(0,40)};got++}}catch(e){}
  const changed=JSON.stringify(N)!==JSON.stringify(F);F=N;renderForm();
  if(!auto)msg(err||(got?'Aktualisiert.':'Keine neuen Werte.'));
@@ -619,6 +621,7 @@ async function syncForm(auto){
 function gSport(a){const t=(a.type_key||'').toLowerCase(),n=(a.name||'').toLowerCase();
  if(/backcountry|ski_tour|skitour|touring/.test(t)||/skitour|ski tour/.test(n))return'Skitour';
  if(/trail|hiking|mountaineering/.test(t))return'Trail';
+ if(a.sport==='skitour')return'Skitour';
  if(a.sport==='run'){return(a.distance_km>0&&(a.elevation_gain_m||0)/a.distance_km>25)?'Trail':'Laufen'}
  if(a.sport==='strength'||a.sport==='hiit')return'Kraft';
  if(a.sport==='bike')return'Rad';
@@ -633,8 +636,8 @@ async function syncGarmin(since,auto){
   const m=await window.claude?.use?.('mcp');
   if(!m){if(auto){$('gMsg').textContent='Automatischer Abgleich nur in der Claude-Desktop-App möglich.';return}$('gMsg').textContent='Garmin ist hier nicht erreichbar. Öffne die Seite in der Claude-Desktop-App auf dem PC, auf dem die Garmin-Erweiterung installiert ist.';return}
   let res=null,last=null;
-  for(const srv of GSRV){try{res=await m.callTool(srv,'get_activities',{days});break}catch(e){last=e;if(e?.code!=='server_not_connected')break}}
-  if(!res){const c=last?.code;$('gMsg').textContent=c==='server_not_connected'?'Die Garmin-Erweiterung ist auf diesem Gerät nicht verbunden. Prüfe in Claude Desktop unter Einstellungen → Erweiterungen, ob „Garmin Connect“ aktiv ist.':'Garmin-Abfrage fehlgeschlagen: '+(last?.message||c||'unbekannter Fehler')+'. Falls die Anmeldung abgelaufen ist, schreib in einem Chat: „Melde mich bei Garmin neu an“.';return}
+  try{res=await gCall(m,'get_activities',{days})}catch(e){last=e}
+  if(!res){const c=last?.code;$('gMsg').textContent=SKIP(c)?'Die Garmin-Erweiterung ist auf diesem Gerät nicht verbunden. Prüfe in Claude Desktop unter Einstellungen → Erweiterungen, ob „Garmin Connect“ aktiv ist.':'Garmin-Abfrage fehlgeschlagen: '+(last?.message||c||'unbekannter Fehler')+'. Falls die Anmeldung abgelaufen ist, schreib in einem Chat: „Melde mich bei Garmin neu an“.';return}
   let pl=res.payload;
   if(!pl||!pl.activities){for(const b of res.content||[]){if(b.type==='text'){try{const j=JSON.parse(b.text);if(j.activities){pl=j;break}}catch(e){}}}}
   if(!pl?.activities){$('gMsg').textContent='Antwort von Garmin nicht lesbar.';return}

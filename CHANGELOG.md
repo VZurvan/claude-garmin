@@ -4,6 +4,9 @@ Alle wichtigen Änderungen an garmin-connect-mcp. Format nach [Keep a Changelog]
 
 ## [Unveröffentlicht]
 
+### Behoben
+- Trainingschronik: Der Garmin-Abgleich findet die Erweiterung „Garmin Connect“ (Server `Garmin_Connect`) und nimmt nur ersatzweise den alten Servernamen `garmin`. Garmin-Skitouren werden als Skitour erkannt, die Fehlermeldung bei fehlender Erweiterung ist klarer.
+
 ## [1.2.2] – 2026-12-20
 
 ### Geändert

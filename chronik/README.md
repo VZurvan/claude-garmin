@@ -12,7 +12,7 @@ Ein Trainingstagebuch als einzelne HTML-Datei (`index.html`) für Laufen, Trail,
 
 ## Wie sie an Garmin kommt
 
-In Claude Desktop ruft die App den Garmin-Connector aus diesem Repo auf (`window.claude.use('mcp')`, Server `host:garmin`), etwa `get_activities`, `get_hill_score` und `get_endurance_score`. Dafür muss der Connector installiert und angemeldet sein, siehe [Schnellstart](../docs/SCHNELLSTART.md).
+In Claude Desktop ruft die App die Erweiterung „Garmin Connect“ aus diesem Repo auf (`window.claude.use('mcp')`, Server `host:Garmin_Connect`, ersatzweise `host:garmin` für eine ältere manuelle Einrichtung), etwa `get_activities` und `get_endurance_score`. Dafür muss der Connector installiert und angemeldet sein, siehe [Schnellstart](../docs/SCHNELLSTART.md).
 
 ## Wo die Daten liegen
 
