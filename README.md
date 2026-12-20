@@ -1,4 +1,4 @@
-# claude-garmin
+# garmin-connect-mcp
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
@@ -7,7 +7,7 @@
 
 Deine Garmin-Daten in Claude, plus eine Trainingschronik, die daraus lebt.
 
-- **Garmin-MCP-Server** (Paket `src/claude_garmin/`, gestartet über `garmin_mcp.py`): ein Connector für Claude Desktop. Claude liest damit Erholung, Fitness, Belastung, Aktivitäten und Trainingspläne direkt aus Garmin Connect, 28 Tools und 6 fertige Prompts.
+- **Garmin-MCP-Server** (Paket `src/garmin_connect_mcp/`, gestartet über `garmin_mcp.py`): ein Connector für Claude Desktop. Claude liest damit Erholung, Fitness, Belastung, Aktivitäten und Trainingspläne direkt aus Garmin Connect, 28 Tools und 6 fertige Prompts.
 - **Trainingschronik** (`chronik/`): eine Web-App als Trainingstagebuch für Laufen, Trail, Skitour, Rad und Kraft. Sie holt Aktivitäten über den Garmin-Connector, zeigt Wochenumfänge, einen Wettkampfplan mit Soll und Ist, Bergtempo, Zonen und Jahresbilanz.
 
 ## So hängt es zusammen
@@ -25,7 +25,7 @@ Der Server läuft nur lokal auf deinem Computer (Windows-PC oder Mac), solange C
 Gleich auf Windows und Mac, kostenlos, ohne Python, Terminal oder API-Schlüssel:
 
 1. [Claude Desktop](https://claude.ai/download) installieren und anmelden.
-2. **[garmin.mcpb herunterladen](https://github.com/VZurvan/claude-garmin/releases/latest/download/garmin.mcpb)** und doppelklicken, dann in Claude Desktop auf **Installieren** klicken.
+2. **[garmin.mcpb herunterladen](https://github.com/VZurvan/garmin-connect-mcp/releases/latest/download/garmin.mcpb)** und doppelklicken, dann in Claude Desktop auf **Installieren** klicken.
 3. Im Chat schreiben: *„Verbinde mich mit Garmin“*. Danach im Chatfeld **+ → garmin** einen fertigen Befehl wählen.
 
 Ausführlich auf Deutsch, mit Hinweisen für Windows und Mac: [docs/SCHNELLSTART.md](docs/SCHNELLSTART.md).
@@ -39,7 +39,7 @@ Die Trainingschronik einrichten: [chronik/README.md](chronik/README.md).
 | Pfad | Inhalt |
 |---|---|
 | `garmin_mcp.py` | Startdatei des MCP-Servers (für die Erweiterung und die manuelle Einrichtung) |
-| `src/claude_garmin/` | der MCP-Server: Anmeldung, Tools nach Themen in `tools/`, Prompts, optionaler API-Schlüssel (`personal_api.py`) |
+| `src/garmin_connect_mcp/` | der MCP-Server: Anmeldung, Tools nach Themen in `tools/`, Prompts, optionaler API-Schlüssel (`personal_api.py`) |
 | `manifest.json`, `pyproject.toml`, `requirements.txt` | Paket-Infos und Abhängigkeiten, auch für das `.mcpb`-Paket |
 | `chronik/` | Trainingschronik-App (`index.html`) und ihre Anleitung |
 | `docs/` | Anleitungen: Schnellstart, Installation, Tools, Fehlerhilfe, Entwicklung |

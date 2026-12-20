@@ -12,7 +12,7 @@ Sie funktioniert auf **Windows** und auf dem **Mac**. Du brauchst kein Terminal,
 
 1. **Claude Desktop installieren** von [claude.ai/download](https://claude.ai/download) und anmelden.
    *Mac:* die geladene Datei öffnen und **Claude** in den Ordner **Programme** ziehen.
-2. **[garmin.mcpb herunterladen](https://github.com/VZurvan/claude-garmin/releases/latest/download/garmin.mcpb)** (ein Klick, die Datei landet in deinem Download-Ordner).
+2. **[garmin.mcpb herunterladen](https://github.com/VZurvan/garmin-connect-mcp/releases/latest/download/garmin.mcpb)** (ein Klick, die Datei landet in deinem Download-Ordner).
 3. **Doppelklick auf `garmin.mcpb`** → in Claude Desktop auf **Installieren** klicken.
    Die Felder *E-Mail* und *Sprache* sind optional. Trag bei Sprache z. B. `Deutsch` ein.
    Klappt der Doppelklick nicht, öffne in Claude Desktop **Einstellungen → Erweiterungen** und zieh die Datei in das Fenster.

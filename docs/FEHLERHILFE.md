@@ -40,7 +40,7 @@
 
 ## Updating
 
-Download the [latest garmin.mcpb](https://github.com/VZurvan/claude-garmin/releases/latest/download/garmin.mcpb) and double-click it again. Login and settings are kept.
+Download the [latest garmin.mcpb](https://github.com/VZurvan/garmin-connect-mcp/releases/latest/download/garmin.mcpb) and double-click it again. Login and settings are kept.
 
 Manual setup: `git pull` (or extract the new zip), then `pip install -r requirements.txt --upgrade` in the activated `.venv`, and restart the client.
 
