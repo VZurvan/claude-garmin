@@ -4,11 +4,15 @@ Alle wichtigen Änderungen an garmin-connect-mcp. Format nach [Keep a Changelog]
 
 ## [Unveröffentlicht]
 
+### Neu
+- `get_activities` kann jetzt Aktivitäten aus einem bestimmten Zeitraum abrufen (`start_date`, `end_date`, Format JJJJ-MM-TT), zum Beispiel „alle Einheiten vom 1. bis 15. Dezember“ für Wochen- oder Monatsbilanzen. Ohne Datum bleibt alles wie bisher (`days`). Funktioniert auch mit dem API-Schlüssel.
+
 ### Geändert
 - Trainingschronik aufgeteilt: `index.html` enthält nur noch die Seite, das Aussehen liegt in `css/chronik.css`, die Logik in `js/`. Eigene Ziele und den Plan trägst du jetzt in `js/config.js` ein. Ohne Bauschritt, `index.html` öffnet weiter per Doppelklick.
 
 ### Behoben
 - Trainingschronik: Der Garmin-Abgleich findet die Erweiterung „Garmin Connect“ (Server `Garmin_Connect`) und nimmt nur ersatzweise den alten Servernamen `garmin`. Garmin-Skitouren werden als Skitour erkannt, die Fehlermeldung bei fehlender Erweiterung ist klarer.
+- Aktivitätslisten (`get_activities`, `get_recent_load`, `get_progress_summary`, `get_gear`) brachen nach 200 Aktivitäten ab; bei langen Zeiträumen fehlten ältere Einheiten. Jetzt fragt der Server Garmin direkt nach dem Zeitraum.
 
 ## [1.2.2] – 2026-12-20
 

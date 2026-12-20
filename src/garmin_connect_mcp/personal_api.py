@@ -53,6 +53,9 @@ _TOKEN_MARGIN_S = 10 * 60
 _DEFAULT_TOKEN_TTL_S = 23 * 3600
 _TIMEOUT_S = 30
 _ACTIVITY_PAGE = 100
+# Upper bound for one date search (50 × 100 activities), so a host that never
+# returns an empty page cannot keep the tool busy forever.
+_MAX_DATE_PAGES = 50
 
 # HTTP statuses that mean "this endpoint is not part of the personal API"
 # (or not for this day). They become missing data, not a failed tool.
@@ -283,6 +286,31 @@ class PersonalApiClient:
                 break
             out.extend(page)
             if len(page) < chunk:
+                break
+            offset += len(page)
+        return out
+
+    def get_activities_by_date(self, startdate: str, enddate: str | None = None,
+                               activitytype: str | None = None) -> Any:
+        # Same date search as garminconnect, paged in chunks of 100. Should the
+        # personal host ignore startDate/endDate, the list is still newest
+        # first, so we stop once a page reaches activities before startdate;
+        # the caller applies the exact bounds.
+        out: list[Any] = []
+        offset = 0
+        for _ in range(_MAX_DATE_PAGES):
+            params: dict[str, Any] = {"startDate": startdate, "start": str(offset),
+                                      "limit": str(_ACTIVITY_PAGE)}
+            if enddate:
+                params["endDate"] = enddate
+            if activitytype:
+                params["activityType"] = activitytype
+            page = self._get("/activitylist-service/activities/search/activities", params)
+            if not isinstance(page, list) or not page:
+                break
+            out.extend(page)
+            last = page[-1] if isinstance(page[-1], dict) else {}
+            if len(page) < _ACTIVITY_PAGE or (last.get("startTimeLocal") or "")[:10] < startdate:
                 break
             offset += len(page)
         return out
