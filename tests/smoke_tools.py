@@ -6,9 +6,9 @@ Useful to verify that the Garmin login works and real data is flowing
 before wiring the server into Claude Desktop.
 
 Usage:
-    python tests/test_tools.py            # run all tools
-    python tests/test_tools.py recovery   # only get_recovery
-    python tests/test_tools.py fitness    # only get_fitness
+    python tests/smoke_tools.py            # run all tools
+    python tests/smoke_tools.py recovery   # only get_recovery
+    python tests/smoke_tools.py fitness    # only get_fitness
     ...
 """
 import json

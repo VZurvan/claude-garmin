@@ -1,7 +1,7 @@
 """Offline unit tests for the optional personal API key sign-in.
 
 No network and no real key: every HTTP call goes to a fake transport.
-Run with:  python -m pytest tests/test_personal_api.py
+Run with:  python -m pytest tests
 """
 from __future__ import annotations
 

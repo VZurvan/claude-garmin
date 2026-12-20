@@ -12,7 +12,7 @@ Regeln: `.claude/rules/commits.md` (SemVer-Tabelle, „Jeder PR hebt die Version
 1. Basis-Version aus `main` lesen (`git show origin/main:manifest.json`) und die Commits des Branches ansehen (`git log origin/main..HEAD --oneline`).
 2. Ohne angegebene Version die Stufe nach der SemVer-Tabelle bestimmen und begründen. Nur `docs`/`test`/`build`/`ci`/`chore` → Version bleibt, Einträge unter „Unveröffentlicht“, fertig.
 3. Version in `manifest.json` und `pyproject.toml` setzen (beide gleich). Im `CHANGELOG.md` einen Abschnitt `## [X.Y.Z] – JJJJ-MM-TT` unter „Unveröffentlicht“ anlegen und die Änderungen verständlich auf Deutsch eintragen; passende Punkte aus „Unveröffentlicht“ dorthin verschieben.
-4. Prüfen: `python scripts/check_version.py --base origin/main --title "<PR-Titel>"`, `python -m py_compile garmin_mcp.py garmin_personal_api.py`, `python -m unittest discover -s tests -p "test_*guard*.py"`, `python -m pytest tests/test_personal_api.py`. Bei Fehlern abbrechen.
+4. Prüfen: `python scripts/check_version.py --base origin/main --title "<PR-Titel>"`, `python -m py_compile garmin_mcp.py garmin_personal_api.py`, `python -m pytest tests`. Bei Fehlern abbrechen.
 5. Änderungen zeigen und **mindestens drei Vorschläge für die Commit-Nachricht** machen. Erst nach dem OK der Person committen und pushen. Nie selbst mergen.
 
 **Nach dem Merge (Release)**

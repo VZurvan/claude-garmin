@@ -18,8 +18,8 @@
       "Bash(git push:*)",
       "Bash(git tag:*)",
       "Bash(pip install:*)",
-      "Bash(python tests/test_tools.py:*)",
-      "Bash(python3 tests/test_tools.py:*)"
+      "Bash(python tests/smoke_tools.py:*)",
+      "Bash(python3 tests/smoke_tools.py:*)"
     ],
     "deny": [
       "Read(./.env)",
