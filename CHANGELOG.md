@@ -4,6 +4,10 @@ Alle wichtigen Änderungen an claude-garmin. Format nach [Keep a Changelog](http
 
 ## [Unveröffentlicht]
 
+### Geändert
+- Branch-Regel `main` ← `develop` ← neue Features: Features direkt auf `develop`, nach `main` nur der Release-PR von `develop`. Neue Prüfung `develop-check.yml` für jeden Push auf `develop`; der Release-PR prüft die Version gegen den höchsten Rang aller Commits.
+- Release automatisch: Nach dem Merge nach `main` setzt `release.yml` den Tag `vX.Y.Z` selbst, baut `garmin.mcpb` und übernimmt die Release-Notizen aus dem CHANGELOG.
+
 ## [1.2.1] – 2026-12-20
 
 ### Behoben
