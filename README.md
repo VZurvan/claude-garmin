@@ -45,7 +45,7 @@ Die Trainingschronik einrichten: [chronik/README.md](chronik/README.md).
 | `docs/` | Anleitungen: Schnellstart, Installation, Tools, Fehlerhilfe, Entwicklung |
 | `scripts/` | Entwickler-Skripte: `.mcpb` bauen, Versions-Check, Release |
 | `tests/` | `smoke_tools.py`: Rauchtest gegen dein echtes Garmin-Konto; `test_*.py`: Offline-Tests (`python -m pytest tests`) |
-| `CLAUDE.md`, `.claude/` | Anweisungen für Claude Code beim Weiterentwickeln: Regeln, Skills, Reviewer, Secret-Guard |
+| `AGENTS.md`, `CLAUDE.md`, `.claude/` | Anweisungen für KI-Assistenten beim Weiterentwickeln: Regeln, Skills, Reviewer, Secret-Guard |
 | `CHANGELOG.md` | was sich in welcher Version geändert hat |
 | `.github/workflows/` | prüft jeden Push auf `develop` und den Release-PR (Version, Tests, Testpaket) und baut nach dem Merge nach `main` automatisch das Release |
 
@@ -61,11 +61,11 @@ Die Trainingschronik einrichten: [chronik/README.md](chronik/README.md).
 | [docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md) | Technik, Releases, Mitmachen (Englisch) |
 | [chronik/README.md](chronik/README.md) | Trainingschronik: Funktionen, Ziele und Plan anpassen |
 | [CHANGELOG.md](CHANGELOG.md) | Änderungen je Version |
-| [CLAUDE.md](CLAUDE.md) | Projektkontext und goldene Regeln für Claude Code |
+| [AGENTS.md](AGENTS.md) | Projektkontext und goldene Regeln für KI-Assistenten (Claude Code liest sie über [CLAUDE.md](CLAUDE.md)) |
 
 ## Mit Claude Code weiterentwickeln
 
-Wer am Repo arbeitet, bekommt in [Claude Code](https://claude.com/claude-code) automatisch den Projektkontext aus [CLAUDE.md](CLAUDE.md) und die Regeln aus `.claude/rules/`. Dazu gibt es fertige Befehle:
+Wer am Repo arbeitet, bekommt in [Claude Code](https://claude.com/claude-code) automatisch den Projektkontext aus [AGENTS.md](AGENTS.md) (über [CLAUDE.md](CLAUDE.md)) und die Regeln aus `.claude/rules/`. Dazu gibt es fertige Befehle:
 
 | Befehl | Zweck |
 |---|---|

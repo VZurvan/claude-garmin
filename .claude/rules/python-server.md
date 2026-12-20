@@ -7,6 +7,7 @@ paths:
 # Regeln für den MCP-Server
 
 ## Aufbau eines Tools
+- Tool-Namen und -Parameter nicht ändern ohne Rückfrage: Claude-Desktop-Nutzer verlassen sich darauf (sonst Breaking Change, siehe `commits.md`).
 - Ein Tool = eine Funktion mit `@mcp.tool()`, Name `get_<bereich>` in `snake_case`, Rückgabe `dict[str, Any]`.
 - Der Docstring ist die Beschreibung, die Claude sieht: erste Zeile = was es liefert, dann `Returns:` mit den Schlüsseln, zuletzt „Call this when …“. Englisch, wie die bestehenden Tools.
 - Client immer über `_get_client()` holen, nie selbst einloggen.
