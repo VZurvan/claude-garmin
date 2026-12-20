@@ -9,7 +9,14 @@
 - [`garminconnect`](https://github.com/cyberjunky/python-garminconnect) — Garmin Connect wrapper
 - [`curl_cffi`](https://github.com/lexiforest/curl_cffi) — required for TLS fingerprinting against Garmin
 - [`python-dotenv`](https://pypi.org/project/python-dotenv/) — `.env` loading
-- `garmin_personal_api.py` — optional read-only client for Garmin's official personal API key (stdlib only, mimics the `garminconnect` methods the tools use). Offline tests: `python -m pytest tests/test_personal_api.py`
+- Code layout: `garmin_mcp.py` in the repo root is only the starter (Claude Desktop and manual setups call it). The server is the package `src/garmin_connect_mcp/`:
+  - `app.py` — shared FastMCP instance, logging, `.env` loading
+  - `auth.py` — sign-in (token cache, sign-in modes, cached client)
+  - `login.py` — browser login page, tools `garmin_login` and `garmin_status`
+  - `helpers.py` — `_safe`, `_full_login_only`, date, rounding and pace helpers, sport buckets
+  - `tools/` — the data tools by topic: `health.py`, `activities.py`, `plans.py`, `sessions.py`, `snapshot.py`
+  - `prompts.py` — ready-made prompts; `__main__.py` — entry point (`python -m garmin_connect_mcp [login]` from `src/`)
+- `src/garmin_connect_mcp/personal_api.py` — optional read-only client for Garmin's official personal API key (stdlib only, mimics the `garminconnect` methods the tools use). Offline tests: `python -m pytest tests/test_personal_api.py`
 
 The server runs **only locally** on your computer (Windows or macOS), over stdio. No Garmin data leaves your machine outside the regular conversation between Claude Desktop (local) and Anthropic's API (when you chat).
 

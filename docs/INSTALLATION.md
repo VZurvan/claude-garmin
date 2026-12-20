@@ -7,7 +7,7 @@
 Works on **Windows and macOS**. No terminal, no Python setup, no config files.
 
 1. Install [Claude Desktop](https://claude.ai/download) and sign in.
-2. Download **[`garmin.mcpb`](https://github.com/VZurvan/claude-garmin/releases/latest/download/garmin.mcpb)** (direct link to the latest release; all versions are on the [Releases](https://github.com/VZurvan/claude-garmin/releases) page).
+2. Download **[`garmin.mcpb`](https://github.com/VZurvan/garmin-connect-mcp/releases/latest/download/garmin.mcpb)** (direct link to the latest release; all versions are on the [Releases](https://github.com/VZurvan/garmin-connect-mcp/releases) page).
 3. **Double-click** `garmin.mcpb` (or drag it into Claude Desktop → *Settings → Extensions*) and click **Install**. The email and language fields are optional.
 4. In a new chat, write: *"Connect me to Garmin"*. A login page opens in your browser — enter your Garmin email, password and (if you use it) the MFA code **there**, never in the chat. The password goes only to Garmin and is not stored.
 5. Click **+ → garmin** in the chat box and pick a ready-made prompt, e.g. **Getting started**, **Recovery today** or **Weekly review**.
@@ -20,7 +20,7 @@ Works on **Windows and macOS**. No terminal, no Python setup, no config files.
 
 ## Manual install (Claude Code, ChatGPT desktop or when the extension does not start)
 
-The `.mcpb` extension is the only installer. If you want to run the server yourself (for example for Claude Code or another MCP client), set it up by hand. You need Python 3.11+ (or [`uv`](https://docs.astral.sh/uv/)) and the project folder ([zip](https://github.com/VZurvan/claude-garmin/archive/refs/heads/main.zip) or `git clone`).
+The `.mcpb` extension is the only installer. If you want to run the server yourself (for example for Claude Code or another MCP client), set it up by hand. You need Python 3.11+ (or [`uv`](https://docs.astral.sh/uv/)) and the project folder ([zip](https://github.com/VZurvan/garmin-connect-mcp/archive/refs/heads/main.zip) or `git clone`).
 
 Use either the extension **or** the manual setup, not both, otherwise Claude shows two Garmin connectors.
 
@@ -57,14 +57,14 @@ Add a `garmin` entry under `mcpServers` in `claude_desktop_config.json` (or the 
 {
   "mcpServers": {
     "garmin": {
-      "command": "C:/path/to/claude-garmin/.venv/Scripts/python.exe",
-      "args": ["C:/path/to/claude-garmin/garmin_mcp.py"]
+      "command": "C:/path/to/garmin-connect-mcp/.venv/Scripts/python.exe",
+      "args": ["C:/path/to/garmin-connect-mcp/garmin_mcp.py"]
     }
   }
 }
 ```
 
-On macOS the command is `/path/to/claude-garmin/.venv/bin/python`. Claude Code: `claude mcp add garmin -- /path/to/.venv/bin/python /path/to/garmin_mcp.py`.
+On macOS the command is `/path/to/garmin-connect-mcp/.venv/bin/python`. Claude Code: `claude mcp add garmin -- /path/to/.venv/bin/python /path/to/garmin_mcp.py`.
 
 ### 4. Sign in and test
 

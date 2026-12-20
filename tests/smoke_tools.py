@@ -16,10 +16,10 @@ import sys
 import time
 from pathlib import Path
 
-# garmin_mcp.py lives in the repo root, one level above tests/.
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+# The server package lives in src/garmin_connect_mcp/, one level above tests/.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-import garmin_mcp  # noqa: E402
+from garmin_connect_mcp.tools import activities, health  # noqa: E402
 
 
 def _run(name: str, fn, *args):
@@ -40,13 +40,13 @@ def _run(name: str, fn, *args):
 
 
 TOOLS = {
-    "recovery":      ("get_recovery",         garmin_mcp.get_recovery,         ()),
-    "fitness":       ("get_fitness",          garmin_mcp.get_fitness,          ()),
-    "load":          ("get_recent_load",      garmin_mcp.get_recent_load,      (28,)),
-    "activities":    ("get_activities",       garmin_mcp.get_activities,       (14,)),
-    "training_load": ("get_training_load",    garmin_mcp.get_training_load,    ()),
-    "stress":        ("get_stress_data",      garmin_mcp.get_stress_data,      (7,)),
-    "records":       ("get_personal_records", garmin_mcp.get_personal_records, ()),
+    "recovery":      ("get_recovery",         health.get_recovery,             ()),
+    "fitness":       ("get_fitness",          health.get_fitness,              ()),
+    "load":          ("get_recent_load",      activities.get_recent_load,      (28,)),
+    "activities":    ("get_activities",       activities.get_activities,       (14,)),
+    "training_load": ("get_training_load",    health.get_training_load,        ()),
+    "stress":        ("get_stress_data",      health.get_stress_data,          (7,)),
+    "records":       ("get_personal_records", activities.get_personal_records, ()),
 }
 
 
@@ -73,7 +73,7 @@ def main() -> int:
 
     # get_running_dynamics needs an activity_id; use the latest run we saw.
     if (not filt or filt == "dynamics") and last_activity_id:
-        _run("get_running_dynamics", garmin_mcp.get_running_dynamics, last_activity_id)
+        _run("get_running_dynamics", activities.get_running_dynamics, last_activity_id)
     elif (not filt or filt == "dynamics") and not last_activity_id:
         print("\n  [skipping get_running_dynamics: no run found in the last 14 sessions]")
 

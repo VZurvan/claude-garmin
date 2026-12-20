@@ -1,4 +1,4 @@
-"""Checks the versioning rules (SemVer) for claude-garmin.
+"""Checks the versioning rules (SemVer) for garmin-connect-mcp.
 
 Branch flow: main <- merge develop <- new features. Features and fixes are
 committed to develop; only the release pull request develop -> main exists.

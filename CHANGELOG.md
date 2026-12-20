@@ -1,10 +1,14 @@
 # Changelog
 
-Alle wichtigen Änderungen an claude-garmin. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/). Releases erscheinen als Git-Tag `vX.Y.Z` mit `garmin.mcpb` unter [Releases](https://github.com/VZurvan/claude-garmin/releases).
+Alle wichtigen Änderungen an garmin-connect-mcp. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/). Releases erscheinen als Git-Tag `vX.Y.Z` mit `garmin.mcpb` unter [Releases](https://github.com/VZurvan/garmin-connect-mcp/releases).
 
 ## [Unveröffentlicht]
 
+## [1.2.2] – 2026-12-20
+
 ### Geändert
+- Das Repo heißt jetzt `garmin-connect-mcp` (vorher `claude-garmin`), weil der Server auch mit anderen MCP-Clients läuft. Alte Links leitet GitHub weiter; die installierte Erweiterung „Garmin Connect“ und ihre Einstellungen bleiben unverändert.
+- Interner Umbau: Der Server liegt jetzt als Paket in `src/garmin_connect_mcp/`, aufgeteilt nach Themen (Anmeldung, Helfer, Tools, Prompts). `garmin_mcp.py` bleibt als Startdatei, Tools, Prompts und Einrichtung ändern sich nicht.
 - Branch-Regel `main` ← `develop` ← neue Features: Features direkt auf `develop`, nach `main` nur der Release-PR von `develop`. Neue Prüfung `develop-check.yml` für jeden Push auf `develop`; der Release-PR prüft die Version gegen den höchsten Rang aller Commits.
 - Release automatisch: Nach dem Merge nach `main` setzt `release.yml` den Tag `vX.Y.Z` selbst, baut `garmin.mcpb` und übernimmt die Release-Notizen aus dem CHANGELOG.
 

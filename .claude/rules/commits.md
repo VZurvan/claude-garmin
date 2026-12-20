@@ -1,5 +1,7 @@
 # Commits, Versionen, Branches
 
+Kurz: `main` ← Merge `develop` ← neue Features. Features direkt auf `develop`, nur der Release-PR geht nach `main`; nach dem Merge setzt `release.yml` den Tag und baut `garmin.mcpb`.
+
 ## Conventional Commits
 Format: `<type>(<scope>): <subject>`
 

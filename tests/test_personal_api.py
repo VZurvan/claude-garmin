@@ -14,10 +14,13 @@ import time
 
 import pytest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The server package lives in src/garmin_connect_mcp/, one level above tests/.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 
-import garmin_mcp  # noqa: E402
-import garmin_personal_api as gpa  # noqa: E402
+import garmin_connect_mcp.personal_api as gpa  # noqa: E402
+from garmin_connect_mcp import auth, helpers, login  # noqa: E402
+from garmin_connect_mcp.__main__ import mcp  # noqa: E402
+from garmin_connect_mcp.tools import health  # noqa: E402
 
 FAKE_KEY = "test-key-not-real"
 
@@ -104,9 +107,9 @@ def test_safe_swallows_not_available_but_not_auth_errors():
     def auth():
         raise gpa.PersonalApiAuthError("x")
 
-    assert garmin_mcp._safe(not_available, default="missing") == "missing"
+    assert helpers._safe(not_available, default="missing") == "missing"
     with pytest.raises(gpa.PersonalApiAuthError):
-        garmin_mcp._safe(auth)
+        helpers._safe(auth)
 
 
 def test_shapes_match_garminconnect():
@@ -135,26 +138,26 @@ def api_key_mode(monkeypatch):
     monkeypatch.setattr(gpa, "PersonalApiClient", lambda key: real(key, transport=t))
     monkeypatch.setenv("GARMIN_API_KEY", FAKE_KEY)
     monkeypatch.setenv("GARMIN_AUTH", "api_key")
-    monkeypatch.setattr(garmin_mcp, "_client", None)
+    monkeypatch.setattr(auth, "_client", None)
     yield t
-    garmin_mcp._client = None
+    auth._client = None
 
 
 def test_status_reports_api_key_mode(api_key_mode):
-    out = garmin_mcp.garmin_status()
+    out = login.garmin_status()
     assert out["logged_in"] is True
     assert out["auth_mode"] == "api_key"
     assert "training readiness" in out["limits"]
 
 
 def test_full_login_only_tool_says_not_available(api_key_mode):
-    out = garmin_mcp.get_training_load()
+    out = health.get_training_load()
     assert out["available"] is False
     assert "garmin_login" in out["next_step"]
 
 
 def test_recovery_works_partially(api_key_mode):
-    out = garmin_mcp.get_recovery()
+    out = health.get_recovery()
     assert out["training_readiness"] is None
     assert out["sleep"]["weekly_avg_hours"] == 7.5
 
@@ -165,43 +168,43 @@ def test_auto_mode_falls_back_to_key(monkeypatch, api_key_mode):
     def no_login(**_):
         raise RuntimeError("no tokens")
 
-    monkeypatch.setattr(garmin_mcp, "_login_with_recovery", no_login)
-    assert garmin_mcp._is_api_key_client(garmin_mcp._get_client())
+    monkeypatch.setattr(auth, "_login_with_recovery", no_login)
+    assert auth._is_api_key_client(auth._get_client())
 
 
 def test_auto_mode_without_key_keeps_login_error(monkeypatch):
     monkeypatch.delenv("GARMIN_API_KEY", raising=False)
     monkeypatch.setenv("GARMIN_AUTH", "auto")
-    monkeypatch.setattr(garmin_mcp, "_client", None)
+    monkeypatch.setattr(auth, "_client", None)
 
     def no_login(**_):
         raise RuntimeError("no tokens")
 
-    monkeypatch.setattr(garmin_mcp, "_login_with_recovery", no_login)
+    monkeypatch.setattr(auth, "_login_with_recovery", no_login)
     with pytest.raises(RuntimeError, match="garmin_login"):
-        garmin_mcp._get_client()
+        auth._get_client()
 
 
 def test_unfilled_desktop_placeholder_counts_as_no_key(monkeypatch):
     monkeypatch.setenv("GARMIN_API_KEY", "${user_config.garmin_api_key}")
-    assert garmin_mcp._personal_api_key() is None
+    assert auth._personal_api_key() is None
 
 
 def test_unfilled_auth_mode_placeholder_means_auto(monkeypatch):
     monkeypatch.setenv("GARMIN_AUTH", "${user_config.auth_mode}")
-    assert garmin_mcp._auth_mode() == "auto"
+    assert auth._auth_mode() == "auto"
 
 
 def test_api_key_only_checkbox(monkeypatch):
     monkeypatch.delenv("GARMIN_AUTH", raising=False)
     monkeypatch.setenv("GARMIN_API_KEY_ONLY", "true")
-    assert garmin_mcp._auth_mode() == "api_key"
+    assert auth._auth_mode() == "api_key"
     monkeypatch.setenv("GARMIN_API_KEY_ONLY", "false")
-    assert garmin_mcp._auth_mode() == "auto"
+    assert auth._auth_mode() == "auto"
 
 
 def test_tool_count_unchanged():
-    tools = asyncio.run(garmin_mcp.mcp.list_tools())
+    tools = asyncio.run(mcp.list_tools())
     assert len(tools) == 28
 
 
@@ -217,8 +220,8 @@ def test_probe_reports_shape_not_values():
 
 
 def test_negative_stress_means_no_data():
-    assert garmin_mcp._non_negative(-1) is None
-    assert garmin_mcp._non_negative(27) == 27
+    assert helpers._non_negative(-1) is None
+    assert helpers._non_negative(27) == 27
 
 
 def test_activities_are_paged_in_chunks_of_100():
