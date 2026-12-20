@@ -1,0 +1,81 @@
+# Checks every pull request into main before it can be merged:
+# - PR title is a Conventional Commit (it becomes the commit message on squash merge)
+# - feat/fix/refactor/perf raise the version (SemVer) in manifest.json and
+#   pyproject.toml, and CHANGELOG.md has a section for the new version
+# - syntax check and offline unit tests (no Garmin account needed)
+# - builds garmin.mcpb as a test package (download under Artifacts)
+name: PR check
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check PR title and version (SemVer)
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python scripts/check_version.py --base "$BASE_SHA" --title "$PR_TITLE" --body "$PR_BODY"
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt pytest
+
+      - name: Syntax check
+        run: python -m py_compile garmin_mcp.py garmin_personal_api.py
+
+      - name: Unit tests (offline)
+        run: |
+          python -m unittest discover -s tests -p "test_*guard*.py"
+          python -m pytest tests/test_personal_api.py
+
+  # Test package for every pull request: Actions tab -> this run -> Artifacts.
+  # GitHub delivers it as a .zip; unzip it and double-click garmin.mcpb.
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Build garmin.mcpb
+        run: |
+          mkdir -p dist
+          npx -y @anthropic-ai/mcpb validate manifest.json
+          npx -y @anthropic-ai/mcpb pack . dist/garmin.mcpb
+
+      - name: Version for the file name
+        id: v
+        run: echo "version=$(jq -r .version manifest.json)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: garmin-test-pr${{ github.event.pull_request.number }}-v${{ steps.v.outputs.version }}
+          path: dist/garmin.mcpb
+          retention-days: 14
